@@ -1,724 +1,1186 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080e18">
-  <title>BlueCheese's Portfolio V7</title>
-  
-  <style>
-    /* Import Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14130f">
+<title>BlueCheese — 3D Animator</title>
+<meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and projects.">
 
-    /* Variables & Reset */
-    :root {
-      --bg: #080e18;
-      --line: #203249;
-      --text: #edf7ff;
-      --muted: #91a5bc;
-      --cyan: #59dcff;
-      --blue: #4387ff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at 50% -20%, #163b5c 0, transparent 55%), var(--bg);
-      color: var(--text);
-      font-family: Manrope, Arial, sans-serif;
-      min-height: 100vh;
-    }
-    
-    /* Layout & Typography */
-    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
-    .top {
-      height: 76px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo { font-weight: 800; font-size: 19px; letter-spacing: -1px; text-decoration: none; color: var(--text); }
-    .logo span { color: var(--cyan); }
-    
-    .top small, .eyebrow, .skills, .back, .footer {
-      font-family: 'DM Mono', monospace;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .top small { font-size: 10px; color: #7890aa; }
-    
-    /* Page Overlay System */
-    main.wrap {
-      position: relative; 
-    }
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 50px 0 90px;
-      animation: fade .3s ease;
-      background: radial-gradient(ellipse at 50% -20%, #163b5c 0, transparent 55%), var(--bg);
-    }
-    /* The hero must push the container down on initial load */
-    .page.active.hero {
-      position: relative;
-      min-height: calc(100vh - 130px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: transparent;
-      padding: 0;
-    }
-    .eyebrow { font-size: 11px; color: var(--cyan); }
-    
-    /* Hero Name Gradient */
-    h1 {
-      font-size: clamp(64px, 12vw, 138px);
-      line-height: 1;
-      margin: 22px 0;
-      letter-spacing: -.085em;
-      background: linear-gradient(100deg, #55dfff, #4387ff, #55dfff, #4387ff, #55dfff);
-      background-size: 250% auto;
-      color: transparent;
-      background-clip: text;
-      animation: gradient 8s ease infinite;
-    }
-    
-    .intro { font-size: clamp(16px, 2vw, 19px); line-height: 1.8; color: #b6c7d9; max-width: 650px; }
-    .skills { font-size: 10px; line-height: 2; color: #8199b4; margin-top: 18px; }
-    
-    /* Buttons */
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border: 1px solid #34516d;
-      border-radius: 6px;
-      background: #122238;
-      color: white;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      transition: .2s;
-    }
-    .btn:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 8px 28px #1a8cc522; }
-    .btn.primary { background: linear-gradient(110deg, #117db5, #315ed1); border-color: transparent; }
-    .back { border: 0; background: none; color: #93abc4; padding: 8px 0 30px; cursor: pointer; font-size: 11px; text-align: left; display: inline-block; }
-    .back:hover { color: var(--cyan); }
-    
-    /* Accordion & Tiles */
-    h2 { font-size: clamp(40px, 7vw, 68px); letter-spacing: -.07em; margin: 12px 0; }
-    .sub { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 32px; }
-    
-    .accordion { border-top: 1px solid var(--line); }
-    .group { border-bottom: 1px solid var(--line); }
-    .toggle {
-      width: 100%;
-      padding: 23px 4px;
-      border: 0;
-      background: none;
-      color: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      cursor: pointer;
-      font-size: 17px;
-      font-weight: 800;
-    }
-    .toggle span { color: var(--cyan); font: 20px 'DM Mono'; }
-    
-    .content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; }
-    .group.open .content { grid-template-rows: 1fr; }
-    .inner { overflow: hidden; }
-    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 0 26px; }
-    
-    /* Tile Buttons */
-    .tile {
-      position: relative;
-      aspect-ratio: 16/10;
-      border: 1px solid #263e57;
-      border-radius: 7px;
-      overflow: hidden;
-      background: radial-gradient(circle at 70% 25%, #1d5070, transparent 45%), linear-gradient(135deg, #152b43, #0b1420);
-      cursor: pointer;
-      text-align: left;
-      color: white;
-      transition: .2s;
-      background-size: cover;
-      background-position: center;
-    }
-    .tile:hover { border-color: var(--cyan); transform: translateY(-3px); }
-    
-    /* Ensure the gradient shade sits behind the text but above the image */
-    .tile:before { 
-      content: ""; 
-      position: absolute; 
-      inset: 0; 
-      background: linear-gradient(transparent 35%, #050a12eF); 
-      z-index: 1; 
-    }
-    
-    /* Hide placeholder text/symbol only when image is loaded */
-    .tile.has-image .symbol,
-    .tile.has-image .hint {
-      display: none;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-    .symbol {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: -.08em;
-      color: #8bdfff55;
-      z-index: 2;
-    }
-    .hint { 
-      position: absolute; 
-      top: 13px; 
-      left: 13px; 
-      color: #7e9ab5; 
-      font: 9px 'DM Mono'; 
-      letter-spacing: .1em; 
-      text-transform: uppercase; 
-      z-index: 2;
-    }
-    
-    .info {
-      position: absolute;
-      bottom: 13px;
-      left: 14px;
-      right: 10px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: .2s;
-      z-index: 3;
-    }
-    .tile:hover .info, .tile:focus-visible .info { opacity: 1; transform: none; }
-    .info b { display: block; font-size: 13px; }
-    .info small { display: block; margin-top: 5px; color: #a8bed3; font: 10px 'DM Mono'; line-height: 1.5; }
-    
-    /* Contact Page */
-    .contactbox {
-      max-width: 700px;
-      padding: clamp(24px, 5vw, 46px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: linear-gradient(130deg, #142941, #0c1725);
-    }
-    .contactbox p { color: #b2c4d8; line-height: 1.85; }
-    .gmail { background: #d94b3e; border-color: #d94b3e; }
-    .discord { background: #5865f2; border-color: #5865f2; }
-    
-    /* Modal / Overlay */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9;
-      background: #02060ddd;
-      backdrop-filter: blur(10px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal.show { display: flex; }
-    .modalbox { width: min(900px, 100%); background: #0c1725; border: 1px solid #35516d; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
-    .modalhead, .modalfoot { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-    .modalhead button { background: none; border: 0; color: white; font-size: 24px; cursor: pointer; }
-    .modalfoot { border: 0; color: #91a5bc; font: 10px 'DM Mono'; }
-    
-    /* Carousel */
-    .media {
-      height: 60vh;
-      max-height: 500px; 
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-      color: #89a5c1;
-      background: #050a12;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .carousel { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding: 0; }
-    .carousel-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; position: relative; padding: 0; overflow: hidden; }
-    .carousel-slide { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 1; transition: opacity .25s ease; }
-    .carousel-slide.fading { opacity: 0; }
-    
-    /* Cover fills the area neatly without distortion */
-    .carousel-slide img, .carousel-slide video { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      border: 0; 
-    }
-    
-    .carousel-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border: 1px solid #2a4058;
-      border-radius: 50%;
-      background: #0e1a2acc;
-      color: #cfe6f5;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 2;
-      transition: .2s;
-      backdrop-filter: blur(4px);
-    }
-    .carousel-arrow:hover { border-color: var(--cyan); color: var(--cyan); background: #0e1a2a; }
-    .carousel-arrow.prev { left: 12px; }
-    .carousel-arrow.next { right: 12px; }
-    .carousel-arrow:disabled { opacity: .25; cursor: default; }
-    
-    .carousel-counter {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      font: 10px 'DM Mono';
-      color: #89a5c1;
-      letter-spacing: .1em;
-      background: #0e1a2acc;
-      padding: 4px 10px;
-      border-radius: 4px;
-      z-index: 2;
-    }
-    .carousel-desc {
-      width: 100%;
-      padding: 16px 20px;
-      background: #0e1a2a;
-      border-top: 1px solid #2a4058;
-      text-align: left;
-      color: #b2c4d8;
-      font-size: 13px;
-      line-height: 1.7;
-      border-radius: 0 0 6px 6px;
-      flex-shrink: 0;
-    }
-    .carousel-desc .desc-label { font: 10px 'DM Mono', monospace; color: #59dcff; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
-    .carousel-desc .desc-text { min-height: 28px; color: #8ba6c1; font-style: italic; }
-    
-    /* Footer & Animations */
-    .footer { padding: 22px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: #667e98; font-size: 9px; }
-    @keyframes gradient { 0% { background-position: 0% } 50% { background-position: 100% } 100% { background-position: 0% } }
-    @keyframes fade { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
-    
-    /* Mobile & Accessibility */
-    @media(max-width: 700px) {
-      .media { height: 50vh; }
-      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .info { opacity: 1; transform: none; bottom: 9px; left: 10px; }
-      .info b { font-size: 11px; }
-      .info small { font-size: 9px; }
-      .hint { font-size: 8px; left: 10px; top: 10px; }
-      .footer { flex-direction: column; gap: 8px; }
-    }
-    @media(prefers-reduced-motion: reduce) {
-      *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    }
-  </style>
+<style>
+  /* ============================================================
+     1. BASE
+     ============================================================ */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --bg: #14130f;
+    --surface: #1c1b14;
+    --surface-2: #232219;
+    --line: #2d2b22;
+    --line-strong: #47432f;
+    --ink: #f1eee5;
+    --ink-soft: #c7c2b4;
+    --muted: #8c8678;
+    --reel: #0d0c09;
+
+    --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+    --shell: 1240px;
+    --pad: clamp(20px, 4.5vw, 48px);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 560px at 50% -12%, #1b1a12 0%, transparent 62%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img, video, iframe { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  section { scroll-margin-top: 84px; }
+
+  /* ============================================================
+     2. HEADER
+     ============================================================ */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(20, 19, 15, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .mark {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+
+  .nav a {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+
+  .nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* ============================================================
+     3. HERO
+     ============================================================ */
+
+  .hero {
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(28px, 4.5vw, 48px);
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 clamp(20px, 3.5vw, 34px);
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7ba86a;
+    flex: none;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.4rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  /* ============================================================
+     4. SHOWREEL
+     ============================================================ */
+
+  .reel-section { padding-bottom: clamp(48px, 7vw, 88px); }
+
+  .reel {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--reel);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reel-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .reel-play {
+    width: clamp(64px, 8vw, 88px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 238, 229, 0.3);
+    background: rgba(241, 238, 229, 0.04);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+
+  .reel-play:hover {
+    border-color: rgba(241, 238, 229, 0.85);
+    background: rgba(241, 238, 229, 0.09);
+    transform: scale(1.04);
+  }
+
+  .reel-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 3px; }
+
+  .reel-note {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(241, 238, 229, 0.5);
+  }
+
+  .reel-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px clamp(16px, 2.5vw, 26px);
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(241, 238, 229, 0.5);
+    border-top: 1px solid rgba(241, 238, 229, 0.08);
+  }
+
+  .reel-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    background: #000;
+  }
+
+  /* ============================================================
+     5. SECTIONS
+     ============================================================ */
+
+  .section {
+    padding-block: clamp(52px, 8vw, 96px);
+    border-top: 1px solid var(--line);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: clamp(24px, 3.5vw, 40px);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  /* ============================================================
+     6. CARDS (works + projects)
+     ============================================================ */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+    max-width: 840px;
+  }
+
+  .card {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease;
+  }
+
+  .card:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
+
+  .card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0f0e0a;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .card:hover .card-img { transform: scale(1.03); }
+
+  .card-ph {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #57534a;
+  }
+
+  .card-open {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 238, 229, 0.18);
+    background: rgba(20, 19, 15, 0.55);
+    color: var(--ink);
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+
+  .card:hover .card-open,
+  .card:focus-visible .card-open { opacity: 1; transform: none; }
+
+  .card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 15px 15px;
+    border-top: 1px solid var(--line);
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    min-width: 0;
+  }
+
+  .card-date {
+    flex: none;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ============================================================
+     7. ABOUT
+     ============================================================ */
+
+  .about-body { margin-top: clamp(24px, 3vw, 40px); }
+
+  .about-body p {
+    margin: 0 0 1em;
+    max-width: 62ch;
+    font-size: clamp(15px, 1.6vw, 17px);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .about-body p:last-child { margin-bottom: 0; }
+
+  /* ============================================================
+     8. CONTACT
+     ============================================================ */
+
+  .contact-body { margin-top: clamp(20px, 3vw, 32px); }
+
+  .contact-body > p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: clamp(15px, 1.6vw, 17px);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .contact-mail {
+    display: inline-block;
+    margin: clamp(24px, 3.5vw, 40px) 0 clamp(28px, 4vw, 44px);
+    padding-bottom: 6px;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4.2vw, 2.7rem);
+    line-height: 1.1;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: border-color .2s ease;
+    word-break: break-word;
+  }
+
+  .contact-mail:hover { border-bottom-color: var(--ink); }
+
+  .contact-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(18px, 3vw, 36px);
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-links a {
+    font-size: 12.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+
+  .contact-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* ============================================================
+     9. FOOTER
+     ============================================================ */
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .footer-inner a { text-decoration: none; }
+  .footer-inner a:hover { color: var(--ink); }
+
+  /* ============================================================
+     10. DETAIL VIEW
+     ============================================================ */
+
+  .detail-shell {
+    padding-top: clamp(28px, 4vw, 44px);
+    padding-bottom: clamp(64px, 9vw, 112px);
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(24px, 4vw, 40px);
+    padding: 6px 0;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color .18s ease;
+  }
+
+  .back-btn:hover { color: var(--ink); }
+
+  .detail-kicker {
+    margin: 0 0 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .detail-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    margin: 0 0 clamp(24px, 4vw, 48px);
+  }
+
+  /* ---- Media viewer ---- */
+
+  .detail-media {
+    display: grid;
+    gap: clamp(12px, 2vw, 20px);
+  }
+
+  .detail-stage {
+    margin: 0;
+    background: #0f0e0a;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .detail-stage img,
+  .detail-stage video {
+    width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    background: #0f0e0a;
+  }
+
+  .detail-ph {
+    padding: 100px 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #57534a;
+  }
+
+  /* Thumbnail selection strip */
+
+  .media-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .media-strip::-webkit-scrollbar { height: 6px; }
+  .media-strip::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+
+  .media-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 104px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    background: #0f0e0a;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0.55;
+    transition: opacity .2s ease, border-color .2s ease;
+  }
+
+  .media-thumb:hover { opacity: 0.85; }
+
+  .media-thumb.is-active {
+    opacity: 1;
+    border-color: var(--ink);
+  }
+
+  .media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media-thumb .thumb-ph {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #57534a;
+  }
+
+  .media-thumb .thumb-badge {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9a947f;
+  }
+
+  .media-caption {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ---- Footer (description + date) ---- */
+
+  .detail-foot {
+    margin-top: clamp(28px, 4vw, 48px);
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .detail-desc {
+    margin: 0;
+    max-width: 62ch;
+    font-size: clamp(15px, 1.5vw, 16px);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .detail-date {
+    margin: 0;
+    flex: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ============================================================
+     11. MOTION
+     ============================================================ */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ============================================================
+     12. RESPONSIVE
+     ============================================================ */
+
+  @media (max-width: 780px) {
+    .header-inner { height: 58px; }
+    .section-head { flex-direction: column; gap: 8px; }
+    .reel-bar { padding: 12px 14px; font-size: 10.5px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .detail-foot { flex-direction: column; gap: 12px; }
+    .media-thumb { width: 88px; }
+  }
+
+  @media (max-width: 640px) {
+    .nav a[data-optional] { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="top wrap">
-    <a class="logo" href="#" onclick="go('home'); return false;">BC<span>.</span></a>
-    <small>Unity game development / portfolio</small>
-  </header>
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
 
-  <!-- MAIN CONTENT -->
-  <main class="wrap" id="mainContent">
-    
-    <!-- HOME PAGE -->
-    <section id="home" class="page hero active">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="mark" href="#top">BlueCheese</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#reel" data-optional>Reel</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#about" data-optional>About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================
+       HOME VIEW
+       ============================================================ -->
+
+  <div id="homeView">
+
+    <!-- Intro -->
+    <section class="hero shell">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Available for freelance — 2026</p>
       <h1>BlueCheese</h1>
-      <p class="intro">I’m a game developer focused on creating interactive experiences in Unity. I enjoy bringing ideas to life through gameplay systems, visual design, and experimentation.</p>
-      <div class="skills">C# / 2D ART / 3D DESIGN</div>
-      <div class="actions">
-        <button class="btn primary" onclick="go('portfolio')">Portfolio ↗</button>
-        <button class="btn" onclick="go('projects')">Projects ↗</button>
-        <button class="btn" onclick="go('contact')">Contact Me ↗</button>
-      </div>
     </section>
 
-    <!-- PORTFOLIO PAGE -->
-    <section id="portfolio" class="page">
-      <button class="back" onclick="go('home')">← Back</button>
-      <div class="eyebrow">Selected work</div>
-      <h2>Portfolio</h2>
-      <p class="sub">Individual skills, experiments, and finished pieces.</p>
-      
-      <div class="accordion">
-        <!-- Category 1 -->
-        <div class="group">
-          <button class="toggle" aria-expanded="false">Programming <span>＋</span></button>
-          <div class="content"><div class="inner"><div class="tiles">
-            <button class="tile" data-title="Gameplay Systems" data-meta="Creation date: Add date">
-              <span class="hint">Showcase</span><span class="symbol">C#</span>
-              <span class="info"><b>Gameplay Systems</b><small>Add creation date</small></span>
-            </button>
-            <button class="tile" data-title="Unity Mechanics" data-meta="Creation date: Add date">
-              <span class="hint">Showcase</span><span class="symbol">⌘</span>
-              <span class="info"><b>Unity Mechanics</b><small>Add creation date</small></span>
-            </button>
-            <button class="tile" data-title="Code Experiment" data-meta="Creation date: Add date">
-              <span class="hint">Showcase</span><span class="symbol">{ }</span>
-              <span class="info"><b>Code Experiment</b><small>Add creation date</small></span>
-            </button>
-          </div></div></div>
+    <!-- Showreel -->
+    <section class="reel-section shell" id="reel">
+      <div class="reel" id="reelPlayer" data-video="">
+        <div class="reel-center">
+          <button class="reel-play" type="button" aria-label="Play showreel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 19 12 9 18.5z"/></svg>
+          </button>
+          <p class="reel-note" hidden>Showreel coming soon</p>
         </div>
-
-        <!-- Category 2 -->
-        <div class="group">
-          <button class="toggle" aria-expanded="false">2D Art <span>＋</span></button>
-          <div class="content"><div class="inner"><div class="tiles">
-            <button class="tile" data-title="2D Artwork" data-meta="Creation date: Add date">
-              <span class="hint">Showcase</span><span class="symbol">✳</span>
-              <span class="info"><b>2D Artwork</b><small>Add creation date</small></span>
-            </button>
-            <button class="tile" data-title="Sprite / Animation" data-meta="Creation date: Add date">
-              <span class="hint">Showcase</span><span class="symbol">✦</span>
-              <span class="info"><b>Sprite / Animation</b><small>Add creation date</small></span>
-            </button>
-          </div></div></div>
-        </div>
-
-        <!-- Category 3 -->
-        <div class="group">
-          <button class="toggle" aria-expanded="false">3D Art <span>＋</span></button>
-          <div class="content"><div class="inner"><div class="tiles">
-            
-            <button class="tile" data-title="Clint's Weekly Challenge #252" data-meta="Creation date: Nov 13th, 2026 | Description: Created as a submission for @pwnisher1337's 252nd weekly 3D challenge. The theme given was 'Labyrinth'.">
-              <span class="hint">Showcase</span><span class="symbol">◇</span>
-              <span class="info"><b>Clint's Weekly Challenge #252</b><small>Nov 13th, 2026 · 3D Model</small></span>
-            </button>
-            
-            <button class="tile" data-title="Golgomight’s Engine" data-meta="Creation date: Oct 30th, 2026 | Description: Designed for @golgomight, this was my first commission outside of Roblox. Features a mesh with ~4300 tris. Was originally ~11000 tris, but a communication error occured on both ends.">
-              <span class="hint">Showcase</span><span class="symbol">◇</span>
-              <span class="info"><b>Golgomight’s Engine</b><small>Oct 30th, 2026 · 3D Model</small></span>
-            </button>
-
-          </div></div></div>
+        <div class="reel-bar">
+          <span id="reelLabel">Showreel — 2026</span>
+          <span id="reelTime">01:24</span>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS PAGE -->
-    <section id="projects" class="page">
-      <button class="back" onclick="go('home')">← Back</button>
-      <div class="eyebrow">Projects</div>
-      <h2>Projects</h2>
-      <p class="sub">Games and collaborative projects developed in Unity.</p>
-      
-      <div class="accordion">
-        <div class="group">
-          <button class="toggle" aria-expanded="false">In Active Development <span>＋</span></button>
-          <div class="content"><div class="inner"><div class="tiles">
-            <button class="tile" data-title="Settlers" data-meta="Date joined: Oct 3rd, 2026 · Role: Solo Developer | Description: Created as a passion project, and to help me learn C#, workflow, and other various skills.">
-              <span class="hint">Project</span><span class="symbol">＋</span>
-              <span class="info"><b>Settlers</b><small>Date joined: Oct 3rd, 2026 · Role: Solo Developer </small></span>
-            </button>
-          </div></div></div>
-        </div>
-        <div class="group">
-          <button class="toggle" aria-expanded="false">Past Projects <span>＋</span></button>
-          <div class="content"><div class="inner"><div class="tiles">
-            <button class="tile" data-title="Noted" data-meta="Date joined: Aug 23rd, 2026 · Role: C# Programmer | Description: Created as a submission for Brackey's Game Jam 2026.2. The team was composed of four people, including myself.">
-              <span class="hint">Project</span><span class="symbol">＋</span>
-              <span class="info"><b>Noted</b><small>Date joined: Aug 23rd, 2026 · Role: C# Programmer</small></span>
-            </button>
-          </div></div></div>
-        </div>
+    <!-- About -->
+    <section class="section shell" id="about">
+      <h2>About</h2>
+      <div class="about-body">
+        <p>
+          I'm a 3D animator working primarily in character and creature performance. I care about
+          readable silhouettes, honest weight, and getting a shot to land in the first few frames
+          rather than the last.
+        </p>
+        <p>
+          Most of my work starts in blocking and ends in polish, usually inside Blender or Maya,
+          with a pass through Unreal or Unity to check how it holds up in context.
+        </p>
       </div>
     </section>
 
-    <!-- CONTACT PAGE -->
-    <section id="contact" class="page">
-      <button class="back" onclick="go('home')">← Back</button>
-      <div class="eyebrow">Contact</div>
-      <h2>Contact Me</h2>
-      <div class="contactbox">
-        <p>Have a project in mind, want to collaborate, or just want to talk game development? Feel free to reach out through either of the links below.</p>
-        <div class="actions">
-          <a class="btn gmail" href="mailto:bcheese1100@gmail.com">Email Me</a>
-          <a class="btn discord" href="https://discord.com/users/1007325014699282443" target="_blank" rel="noopener">Discord</a>
-        </div>
+    <!-- Works -->
+    <section class="section shell" id="work">
+      <div class="section-head">
+        <h2>Works</h2>
+      </div>
+      <div class="cards" id="worksGrid"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section shell" id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+      </div>
+      <div class="cards" id="projectsGrid"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section shell" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-body">
+        <p>For commissions, collaborations or a full-resolution copy of the reel, get in touch.</p>
+        <a class="contact-mail" href="mailto:bcheese1100@gmail.com">bcheese1100@gmail.com</a>
+        <ul class="contact-links">
+          <li><a href="mailto:bcheese1100@gmail.com">Email</a></li>
+          <li><a href="https://discord.com/users/1007325014699282443" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
       </div>
     </section>
-  </main>
 
-  <!-- FOOTER -->
-  <footer class="footer wrap">
-    <span>© <span id="year"></span> BLUECHEESE</span>
-    <span>UNITY DEVELOPER</span>
-  </footer>
+  </div>
 
-  <!-- OVERLAY MODAL -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modalbox">
-      <div class="modalhead">
-        <strong id="modalTitle">Showcase</strong>
-        <button onclick="closeModal()" aria-label="Close">×</button>
+  <!-- ============================================================
+       DETAIL VIEW
+       ============================================================ -->
+
+  <div id="detailView" hidden>
+    <div class="shell detail-shell">
+      <button class="back-btn" id="backBtn" type="button">
+        <span aria-hidden="true">←</span> Back
+      </button>
+
+      <header>
+        <p class="detail-kicker" id="detailKicker">Work</p>
+        <h1 class="detail-title" id="detailTitle"></h1>
+      </header>
+
+      <div class="detail-media">
+        <figure class="detail-stage" id="detailStage"></figure>
+        <div class="media-strip" id="mediaStrip"></div>
+        <p class="media-caption" id="mediaCaption"></p>
       </div>
-      <div class="media" id="media"></div>
-      <div class="modalfoot" id="modalMeta"></div>
+
+      <footer class="detail-foot">
+        <p class="detail-desc" id="detailDesc"></p>
+        <p class="detail-date" id="detailDate"></p>
+      </footer>
     </div>
   </div>
 
-  <!-- JAVASCRIPT -->
-  <script>
-    // ==========================================
-    // 1. DATA CONFIGURATION
-    // ==========================================
-    const showcaseData = {
+</main>
 
-      // Portfolio Media
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>© <span id="year">2026</span> BlueCheese</span>
+    <span>3D Animation</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-      "Clint's Weekly Challenge #252": [
-        { type: 'image', src: "Media/Portfolio/3D Art/Clint's Weekly Challenge #252/252-Clay1.png" }
-      ],
-      
-      'Golgomight’s Engine': [
-        { type: 'image', src: "Media/Portfolio/3D Art/Golgomight's Engine/golgomight_engine1.png" },
-        { type: 'image', src: "Media/Portfolio/3D Art/Golgomight's Engine/golgomight_engine2.png" },
-        { type: 'image', src: "Media/Portfolio/3D Art/Golgomight's Engine/golgomight_engine3.png" },
-        { type: 'image', src: "Media/Portfolio/3D Art/Golgomight's Engine/golgomight_engine4.png" },
-        { type: 'image', src: "Media/Portfolio/3D Art/Golgomight's Engine/golgomight_engineTopology.png" }
-      ],
+<script>
+(function () {
+  "use strict";
 
-      // Project Media (Active)
+  /* ============================================================
+     HELPERS
+     ============================================================ */
 
-      'Settlers': [
-        { type: 'video', src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
-        { type: 'video', src: "Media/Projects/Settlers/prototypeInventory.mp4" },
-        { type: 'image', src: "Media/Projects/Settlers/settlers_prototypeScene1.png" }
-      ],
+  const $ = (sel, root = document) => root.querySelector(sel);
 
-      // Project Media (Past)
-      
-      'Noted': [
-        { type: 'image', src: "Media/Projects/Noted/game-cover.png" },
-        { type: 'image', src: "Media/Projects/Noted/lost_main-menu.png" },
-        { type: 'image', src: "Media/Projects/Noted/web-page-bg-less-last.png" }
-      ]
-    };
+  function esc(value) {
+    if (value == null) return "";
+    return String(value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
 
-    // ==========================================
-    // 2. PAGE NAVIGATION & OVERLAY HEIGHT
-    // ==========================================
-    const mainContainer = document.getElementById('mainContent');
-    const homePage = document.getElementById('home');
+  /* ============================================================
+     CARD RENDERING
+     ============================================================ */
 
-    // Ensure the container reserves the height of the homepage so the footer doesn't jump up
-    function updateBaseHeight() {
-      if (homePage.classList.contains('active')) {
-        mainContainer.style.height = 'auto';
+  function cardThumb(item) {
+    const t = item.thumbnail;
+    if (t && t.type === "video" && t.src) {
+      return `<video class="card-img" src="${esc(t.src)}" muted loop playsinline autoplay preload="metadata"></video>`;
+    }
+    if (t && t.src) {
+      return `<img class="card-img" src="${esc(t.src)}" alt="" loading="lazy">`;
+    }
+    return '<span class="card-ph">Preview</span>';
+  }
+
+  function renderCards(key, gridEl, kindLabel) {
+    const items = CONTENT[key] || [];
+    gridEl.innerHTML = "";
+
+    items.forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.setAttribute("aria-label", "Open " + item.title);
+
+      card.innerHTML =
+        '<span class="card-media">' +
+          cardThumb(item) +
+          '<span class="card-open" aria-hidden="true">↗</span>' +
+        "</span>" +
+        '<span class="card-body">' +
+          '<span class="card-title">' + esc(item.title) + "</span>" +
+          '<span class="card-date">' + esc(item.date || "") + "</span>" +
+        "</span>";
+
+      card.addEventListener("click", () => openDetail(item, kindLabel));
+      gridEl.appendChild(card);
+    });
+  }
+
+  /* ============================================================
+     DETAIL VIEW + MEDIA SELECTION
+     ============================================================ */
+
+  let savedScroll = 0;
+  let lastFocused = null;
+  let currentMedia = [];
+  let currentIndex = 0;
+
+  function renderStage() {
+    const stage = $("#detailStage");
+    const caption = $("#mediaCaption");
+    const item = currentMedia[currentIndex];
+
+    stage.innerHTML = "";
+
+    if (!item || !item.src) {
+      stage.innerHTML = '<span class="detail-ph">Media placeholder</span>';
+      caption.textContent = item && item.caption ? item.caption : "";
+      return;
+    }
+
+    if (item.type === "video") {
+      const video = document.createElement("video");
+      video.src = item.src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      stage.appendChild(video);
+    } else {
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt || "";
+      img.loading = "lazy";
+      stage.appendChild(img);
+    }
+
+    caption.textContent = item.caption || "";
+  }
+
+  function markActiveThumb() {
+    const strip = $("#mediaStrip");
+    Array.prototype.forEach.call(strip.children, (btn, i) => {
+      btn.classList.toggle("is-active", i === currentIndex);
+      btn.setAttribute("aria-pressed", String(i === currentIndex));
+    });
+  }
+
+  function renderStrip() {
+    const strip = $("#mediaStrip");
+    strip.innerHTML = "";
+
+    if (currentMedia.length <= 1) {
+      strip.hidden = true;
+      return;
+    }
+
+    strip.hidden = false;
+
+    currentMedia.forEach((m, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "media-thumb";
+      btn.setAttribute("aria-label", "Show media " + (i + 1));
+
+      let inner;
+      if (m.type === "video") {
+        inner = m.poster
+          ? `<img src="${esc(m.poster)}" alt="" loading="lazy">`
+          : '<span class="thumb-badge">Video</span>';
+      } else if (m.src) {
+        inner = `<img src="${esc(m.src)}" alt="" loading="lazy">`;
       } else {
-        // Keep the base height at least as tall as the viewport minus header/footer
-        mainContainer.style.minHeight = 'calc(100vh - 130px)';
+        inner = '<span class="thumb-ph">Empty</span>';
       }
+
+      btn.innerHTML = inner;
+      btn.addEventListener("click", () => {
+        currentIndex = i;
+        renderStage();
+        markActiveThumb();
+      });
+
+      strip.appendChild(btn);
+    });
+
+    markActiveThumb();
+  }
+
+  function buildDetailMedia(item) {
+    currentMedia = Array.isArray(item.media) ? item.media : [];
+    currentIndex = 0;
+
+    if (!currentMedia.length) {
+      currentMedia = [{ type: "placeholder", src: "" }];
     }
 
-    function go(id) {
-      // Remove active state from all pages
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      
-      // Add active state to target page
-      document.getElementById(id).classList.add('active');
-      
-      // Update scroll position and container height
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      updateBaseHeight();
+    renderStage();
+    renderStrip();
+  }
+
+  function openDetail(item, kindLabel) {
+    savedScroll = window.scrollY;
+    lastFocused = document.activeElement;
+
+    $("#detailKicker").textContent = kindLabel;
+    $("#detailTitle").textContent = item.title;
+    $("#detailDesc").textContent = item.description || "";
+    $("#detailDate").textContent = item.date || "";
+
+    buildDetailMedia(item);
+
+    $("#homeView").hidden = true;
+    $("#detailView").hidden = false;
+
+    window.scrollTo(0, 0);
+    document.title = item.title + " — BlueCheese";
+
+    $("#backBtn").focus({ preventScroll: true });
+  }
+
+  function closeDetail(restoreScroll) {
+    const view = $("#detailView");
+    if (view.hidden) return;
+
+    view.hidden = true;
+    $("#homeView").hidden = false;
+    document.title = "BlueCheese — 3D Animator";
+
+    if (restoreScroll !== false) {
+      const root = document.documentElement;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, savedScroll);
+      root.style.scrollBehavior = previous;
     }
 
-    // Initialize height on load
-    updateBaseHeight();
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus({ preventScroll: true });
+    }
+  }
 
-    // ==========================================
-    // 3. ACCORDION LOGIC
-    // ==========================================
-    document.querySelectorAll('.toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        let group = btn.closest('.group');
-        let isOpen = group.classList.toggle('open');
-        btn.setAttribute('aria-expanded', isOpen);
-        btn.querySelector('span').textContent = isOpen ? '－' : '＋';
+  /* ============================================================
+     SHOWREEL
+     ============================================================ */
+
+  function setupReel() {
+    const reel = $("#reelPlayer");
+    const playBtn = reel.querySelector(".reel-play");
+    const note = reel.querySelector(".reel-note");
+
+    reel.dataset.video = CONTENT.showreel.src || "";
+    $("#reelLabel").textContent = "Showreel — " + (CONTENT.showreel.year || "");
+    $("#reelTime").textContent = CONTENT.showreel.runtime || "";
+
+    let noteTimer;
+
+    playBtn.addEventListener("click", () => {
+      const src = reel.dataset.video;
+
+      if (!src) {
+        note.hidden = false;
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => { note.hidden = true; }, 2600);
+        return;
+      }
+
+      const isEmbed = /youtube|youtu\.be|vimeo/.test(src);
+      const el = document.createElement(isEmbed ? "iframe" : "video");
+      el.className = "reel-media";
+      el.src = src;
+
+      if (isEmbed) {
+        el.allow = "autoplay; fullscreen; picture-in-picture";
+        el.setAttribute("allowfullscreen", "");
+        el.title = "Showreel";
+      } else {
+        el.controls = true;
+        el.autoplay = true;
+        el.playsInline = true;
+      }
+
+      reel.innerHTML = "";
+      reel.appendChild(el);
+    });
+  }
+
+  /* ============================================================
+     GLOBAL BEHAVIOUR
+     ============================================================ */
+
+  function setupNavigation() {
+    $("#backBtn").addEventListener("click", () => closeDetail(true));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetail(true);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (!$("#detailView").hidden) closeDetail(false);
       });
     });
+  }
 
-    // ==========================================
-    // 4. TILE BACKGROUND IMAGES
-    // ==========================================
-    document.querySelectorAll('.tile').forEach(tile => {
-      const title = tile.dataset.title;
-      const mediaList = showcaseData[title];
-      
-      if (mediaList && mediaList.length > 0) {
-        const firstMedia = mediaList[0];
-        if (firstMedia.type === 'image') {
-          let img = new Image();
-          img.src = firstMedia.src;
-          img.onload = () => {
-            // Use !important to override any base background styles
-            tile.style.setProperty('background-image', `url("${firstMedia.src}")`, 'important');
-            tile.classList.add('has-image');
-          };
-        } else if (firstMedia.type === 'video') {
-          tile.classList.add('has-image');
-          const videoBg = document.createElement('video');
-          videoBg.src = firstMedia.src;
-          videoBg.muted = true;
-          videoBg.loop = true;
-          videoBg.autoplay = true;
-          videoBg.playsInline = true;
-          // Ensure the video sits at z-index 0 behind the gradient overlay
-          videoBg.style.cssText = "position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;";
-          tile.appendChild(videoBg);
+  function setupReveal() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || prefersReduced) return;
+
+    const targets = document.querySelectorAll(".card");
+    if (!targets.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
         }
-      }
-    });
-
-    // ==========================================
-    // 5. CAROUSEL & MODAL LOGIC
-    // ==========================================
-    const modal = document.getElementById('modal');
-    const modalMedia = document.getElementById('media');
-    const modalMeta = document.getElementById('modalMeta');
-    const modalTitle = document.getElementById('modalTitle');
-    
-    let currentIndex = 0;
-    let currentSet = [];
-
-    function openModal(title, meta) {
-      modalTitle.textContent = title;
-      
-      // Split the meta into "Date/Info" and "Description"
-      let cleanMeta = meta;
-      let descText = 'No description provided.';
-      
-      if (meta.includes('| Description: ')) {
-          const parts = meta.split('| Description: ');
-          cleanMeta = parts[0].trim(); // Only keeps the date and info before the pipe
-          descText = parts[1].trim();  // Keeps the description after the pipe
-      }
-
-      modalMeta.textContent = cleanMeta; // Shows only the date
-      
-      currentSet = showcaseData[title] || [{ type: 'placeholder', label: 'Add media to the showcaseData object in the script.' }];
-      currentIndex = 0;
-
-      modalMedia.innerHTML = `
-        <div class="carousel">
-          <div class="carousel-stage"></div>
-          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
-          <button class="carousel-arrow next" aria-label="Next">›</button>
-          <div class="carousel-counter">1 / ${currentSet.length}</div>
-          <div class="carousel-desc">
-            <div class="desc-label">Description</div>
-            <div class="desc-text">${descText}</div>
-          </div>
-        </div>
-      `;
-
-      modalMedia.querySelector('.carousel-arrow.prev').addEventListener('click', () => changeSlide(-1));
-      modalMedia.querySelector('.carousel-arrow.next').addEventListener('click', () => changeSlide(1));
-
-      renderSlide(false);
-      
-      modal.classList.add('show');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('show');
-      document.body.style.overflow = '';
-    }
-
-    function changeSlide(direction) {
-      currentIndex = (currentIndex + direction + currentSet.length) % currentSet.length;
-      renderSlide(true);
-    }
-
-    function renderSlide(animate) {
-      const stage = modalMedia.querySelector('.carousel-stage');
-      const counter = modalMedia.querySelector('.carousel-counter');
-      const prevBtn = modalMedia.querySelector('.carousel-arrow.prev');
-      const nextBtn = modalMedia.querySelector('.carousel-arrow.next');
-      const mediaItem = currentSet[currentIndex];
-
-      counter.textContent = `${currentIndex + 1} / ${currentSet.length}`;
-      prevBtn.disabled = currentSet.length <= 1;
-      nextBtn.disabled = currentSet.length <= 1;
-
-      const apply = () => {
-        let content = '';
-        if (mediaItem.type === 'image') {
-          content = `<img src="${mediaItem.src}" alt="Showcase Media">`;
-        } else if (mediaItem.type === 'video') {
-          content = `<video src="${mediaItem.src}" controls playsinline></video>`;
-        } else {
-          content = `<div style="color:#5a7a96; font-style:italic;">${mediaItem.label || 'Media Placeholder'}</div>`;
-        }
-
-        stage.innerHTML = `<div class="carousel-slide">${content}</div>`;
-        
-        requestAnimationFrame(() => {
-          const slideEl = stage.querySelector('.carousel-slide');
-          if (slideEl) slideEl.classList.remove('fading');
-        });
-      };
-
-      if (animate) {
-        const slideEl = stage.querySelector('.carousel-slide');
-        if (slideEl) {
-          slideEl.classList.add('fading');
-          setTimeout(apply, 200);
-        } else {
-          apply();
-        }
-      } else {
-        apply();
-      }
-    }
-
-    // ==========================================
-    // 6. EVENT LISTENERS
-    // ==========================================
-    document.querySelectorAll('.tile').forEach(tile => {
-      tile.addEventListener('click', () => {
-        openModal(tile.dataset.title, tile.dataset.meta);
       });
-    });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
+    targets.forEach((el) => {
+      el.classList.add("reveal");
+      io.observe(el);
     });
-    
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+  }
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  /* ============================================================
+     INIT
+     ============================================================ */
+
+  function init() {
+    renderCards("works", $("#worksGrid"), "Work");
+    renderCards("projects", $("#projectsGrid"), "Project");
+
+    setupReel();
+    setupNavigation();
+    setupReveal();
+
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  /* ============================================================
+     ██  EDIT BELOW — YOUR CONTENT  ██
+     ------------------------------------------------------------
+     Every work and project uses the same shape:
+
+     {
+       id:          "unique-slug",
+       title:       "Title shown on card and detail page",
+       date:        "March 2026",
+       description: "Shown at the bottom of the detail page.",
+       thumbnail:   { type: "image", src: "path/to/thumb.jpg" },
+                    // or { type: "video", src: "path/to/thumb.mp4" }
+                    // or { src: "" } to show the "Preview" placeholder
+       media: [
+         { type: "image", src: "path/to/still.jpg", alt: "Optional alt text" },
+         { type: "video", src: "path/to/clip.mp4", caption: "Optional caption" }
+       ]
+     }
+
+     When a work or project has more than one media item, a thumbnail
+     strip appears under the stage so the viewer can switch between
+     them. Single-media items show no strip.
+     ============================================================ */
+
+  const CONTENT = {
+
+    /* ---- Showreel ------------------------------------------------ */
+
+    showreel: {
+      src: "",
+      year: "2026",
+      runtime: "01:24"
+    },
+
+    /* ---- Works -------------------------------------------------- */
+
+    works: [
+      {
+        id: "character-study",
+        title: "Character Study",
+        date: "March 2026",
+        description: "Add a short description of the piece here — the brief, the process, and anything worth pointing out.",
+        thumbnail: { type: "image", src: "" },
+        media: [
+          // { type: "image", src: "media/character-study-01.jpg", alt: "..." },
+          // { type: "video", src: "media/character-study-clip.mp4", caption: "..." }
+        ]
+      },
+      {
+        id: "creature-test",
+        title: "Creature Test",
+        date: "January 2026",
+        description: "Add a short description of the piece here.",
+        thumbnail: { type: "image", src: "" },
+        media: []
+      },
+      {
+        id: "short-film",
+        title: "Short Film",
+        date: "November 2025",
+        description: "Add a short description of the piece here.",
+        thumbnail: { type: "image", src: "" },
+        media: []
+      }
+    ],
+
+    /* ---- Projects ----------------------------------------------- */
+
+    projects: [
+      {
+        id: "untitled-project",
+        title: "Untitled Project",
+        date: "2026",
+        description: "Add a short description of the project here.",
+        thumbnail: { type: "image", src: "" },
+        media: []
+      },
+      {
+        id: "jam-entry",
+        title: "Jam Entry",
+        date: "2025",
+        description: "Add a short description of the project here.",
+        thumbnail: { type: "image", src: "" },
+        media: []
+      }
+    ]
+
+    /* -------------------------------------------------------------
+       End of content. Everything below is behaviour only.
+       ------------------------------------------------------------- */
+  };
+
+  /* ---- START ---- */
+  init();
+
+})();
+</script>
+
 </body>
 </html>
