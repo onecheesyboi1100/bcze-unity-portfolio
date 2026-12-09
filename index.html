@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14130f">
 <title>BlueCheese's Portfolio</title>
-<meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and projects.">
+<meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and contributions.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,9 +136,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #7ba86a;
     flex: none;
+    transition: background .3s ease;
   }
+
+  .dot.available { background: #7ba86a; box-shadow: 0 0 8px rgba(123,168,106,0.4); }
+  .dot.unavailable { background: #c95151; box-shadow: 0 0 8px rgba(201,81,81,0.4); }
 
   h1 {
     font-family: var(--serif);
@@ -254,7 +257,7 @@
   }
 
   /* ============================================================
-     6. CARDS (works + projects)
+     6. CARDS (works + contributions)
      ============================================================ */
 
   .cards {
@@ -312,26 +315,24 @@
     color: #57534a;
   }
 
-  .card-open {
+  .card-play {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 30px;
-    height: 30px;
+    inset: 0;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    border: 1px solid rgba(241, 238, 229, 0.18);
-    background: rgba(20, 19, 15, 0.55);
-    color: var(--ink);
-    font-size: 13px;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none;
+    z-index: 2;
   }
 
-  .card:hover .card-open,
-  .card:focus-visible .card-open { opacity: 1; transform: none; }
+  .card-play svg {
+    width: 48px;
+    height: 48px;
+    fill: rgba(255,255,255,0.85);
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    transition: transform .2s ease;
+  }
+
+  .card:hover .card-play svg { transform: scale(1.1); }
 
   .card-body {
     display: flex;
@@ -615,6 +616,21 @@
     white-space: nowrap;
   }
 
+  .detail-role {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--soft);
+    display: flex;
+    gap: 6px;
+  }
+  
+  .detail-role span {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11.5px;
+  }
+
   /* ============================================================
      11. MOTION
      ============================================================ */
@@ -653,17 +669,13 @@
 </head>
 <body>
 
-<!-- ============================================================
-     HEADER
-     ============================================================ -->
-
 <header class="site-header">
   <div class="shell header-inner">
     <a class="mark" href="#top">BlueCheese</a>
     <nav class="nav" aria-label="Primary">
       <a href="#reel" data-optional>Reel</a>
       <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
+      <a href="#contributions">Contributions</a>
       <a href="#about" data-optional>About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -672,19 +684,13 @@
 
 <main id="top">
 
-  <!-- ============================================================
-       HOME VIEW
-       ============================================================ -->
-
   <div id="homeView">
 
-    <!-- Intro -->
     <section class="hero shell">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Available for freelance — 2026</p>
+      <p class="kicker"><span class="dot available" id="statusDot" aria-hidden="true"></span><span id="statusText">Available for freelance — 2026</span></p>
       <h1>BlueCheese</h1>
     </section>
 
-    <!-- Showreel -->
     <section class="reel-section shell" id="reel">
       <div class="reel" id="reelPlayer" data-video="">
         <div class="reel-center">
@@ -700,37 +706,24 @@
       </div>
     </section>
 
-    <!-- About -->
     <section class="section shell" id="about">
       <h2>About</h2>
       <div class="about-body">
-        <p>
-          I'm a 3D animator and designer, looking to make my name known and improve my skills.
-          I'm based in the United States, and I'd love to work with you.
-        </p>
-        <p>
-          I mainly work in Blender, and Unity.
-        </p>
+        <p>I'm a 3D animator and designer, looking to make my name known and improve my skills. I'm based in the United States, and I'd love to work with you.</p>
+        <p>I mainly work in Blender, and Unity.</p>
       </div>
     </section>
 
-    <!-- Works -->
     <section class="section shell" id="work">
-      <div class="section-head">
-        <h2>Works</h2>
-      </div>
+      <div class="section-head"><h2>Works</h2></div>
       <div class="cards" id="worksGrid"></div>
     </section>
 
-    <!-- Projects -->
-    <section class="section shell" id="projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-      </div>
+    <section class="section shell" id="contributions">
+      <div class="section-head"><h2>Contributions</h2></div>
       <div class="cards" id="projectsGrid"></div>
     </section>
 
-    <!-- Contact -->
     <section class="section shell" id="contact">
       <h2>Contact</h2>
       <div class="contact-body">
@@ -744,10 +737,6 @@
     </section>
 
   </div>
-
-  <!-- ============================================================
-       DETAIL VIEW
-       ============================================================ -->
 
   <div id="detailView" hidden>
     <div class="shell detail-shell">
@@ -767,7 +756,10 @@
       </div>
 
       <footer class="detail-foot">
-        <p class="detail-desc" id="detailDesc"></p>
+        <div>
+          <p class="detail-desc" id="detailDesc"></p>
+          <p class="detail-role" id="detailRole"></p>
+        </div>
         <p class="detail-date" id="detailDate"></p>
       </footer>
     </div>
@@ -807,7 +799,13 @@
   function cardThumb(item) {
     const t = item.thumbnail;
     if (t && t.type === "video" && t.src) {
-      return `<video class="card-img" src="${esc(t.src)}" muted loop playsinline autoplay preload="metadata"></video>`;
+      // Video with a custom play icon overlay
+      return `
+        <video class="card-img" src="${esc(t.src)}" muted loop playsinline autoplay preload="metadata"></video>
+        <span class="card-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      `;
     }
     if (t && t.src) {
       return `<img class="card-img" src="${esc(t.src)}" alt="" loading="lazy">`;
@@ -828,7 +826,6 @@
       card.innerHTML =
         '<span class="card-media">' +
           cardThumb(item) +
-          '<span class="card-open" aria-hidden="true">↗</span>' +
         "</span>" +
         '<span class="card-body">' +
           '<span class="card-title">' + esc(item.title) + "</span>" +
@@ -950,6 +947,15 @@
     $("#detailDesc").textContent = item.description || "";
     $("#detailDate").textContent = item.date || "";
 
+    // Setup Primary Role if present
+    const roleEl = $("#detailRole");
+    if (item.role) {
+      roleEl.innerHTML = '<span>Primary Role:</span> ' + esc(item.role);
+      roleEl.hidden = false;
+    } else {
+      roleEl.hidden = true;
+    }
+
     buildDetailMedia(item);
 
     $("#homeView").hidden = true;
@@ -1068,16 +1074,34 @@
   }
 
   /* ============================================================
+     FREELANCE STATUS
+     ============================================================ */
+
+  function setupStatus() {
+    const dot = $("#statusDot");
+    const text = $("#statusText");
+    
+    if (CONTENT.freelance) {
+      dot.className = "dot available";
+      text.textContent = "Available for freelance — 2026";
+    } else {
+      dot.className = "dot unavailable";
+      text.textContent = "Currently unavailable — 2026";
+    }
+  }
+
+  /* ============================================================
      INIT
      ============================================================ */
 
   function init() {
     renderCards("works", $("#worksGrid"), "Work");
-    renderCards("projects", $("#projectsGrid"), "Project");
+    renderCards("contributions", $("#projectsGrid"), "Contribution");
 
     setupReel();
     setupNavigation();
     setupReveal();
+    setupStatus();
 
     $("#year").textContent = new Date().getFullYear();
   }
@@ -1085,13 +1109,14 @@
   /* ============================================================
      ██  EDIT BELOW — YOUR CONTENT  ██
      ------------------------------------------------------------
-     Every work and project uses the same shape:
+     Every work and contribution uses the same shape:
 
      {
        id:          "unique-slug",
        title:       "Title shown on card and detail page",
        date:        "March 2026",
        description: "Shown at the bottom of the detail page.",
+       role:        "Optional role for contributions",
        thumbnail:   { type: "image", src: "path/to/thumb.jpg" },
                     // or { type: "video", src: "path/to/thumb.mp4" }
                     // or { src: "" } to show the "Preview" placeholder
@@ -1101,12 +1126,16 @@
        ]
      }
 
-     When a work or project has more than one media item, a thumbnail
+     When a work or contribution has more than one media item, a thumbnail
      strip appears under the stage so the viewer can switch between
      them. Single-media items show no strip.
      ============================================================ */
 
   const CONTENT = {
+
+    /* ---- Freelance Status ---------------------------------------- */
+    // true = Available (green), false = Unavailable (red)
+    freelance: true,
 
     /* ---- Showreel ------------------------------------------------ */
 
@@ -1124,7 +1153,7 @@
         title: "Jump Animation Test",
         date: "November 2026",
         description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
-        thumbnail: { type: "image", src: "" },
+        thumbnail: {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"},
         media: [
           {type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png"},
           {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"}
@@ -1134,12 +1163,13 @@
 
     /* ---- Contributions ----------------------------------------------- */
 
-    projects: [
+    contributions: [
       {
         id: "settlers",
         title: "Settlers",
         date: "2026",
         description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
+        role: "Solo Developer",
         thumbnail: { type: "video", src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
         media: [
           {type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4"},
