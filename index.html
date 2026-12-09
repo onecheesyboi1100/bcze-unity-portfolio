@@ -356,7 +356,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
       video.src = item.src;
       video.controls = true;
       video.playsInline = true;
-      video.preload = "metadata";
+      video.preload = "auto";
+      video.autoplay = true;
+      video.muted = true; // Required by browsers for autoplay
       stage.appendChild(video);
     } else {
       const img = document.createElement("img");
@@ -595,7 +597,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
         title: "Jump Animation Test",
         date: "November 2026",
         description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
-        thumbnail: { type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" },
+        thumbnail: { type: "image", src: "" },
         media: [
           { type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png" },
           { type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" }
@@ -611,7 +613,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
         date: "2026",
         role: "Solo Developer", // Will be bolded automatically in the detail view
         description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
-        thumbnail: { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
+        thumbnail: { type: "video", src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
         media: [
           { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
           { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeInventory.mp4" },
