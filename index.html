@@ -799,9 +799,10 @@
   function cardThumb(item) {
     const t = item.thumbnail;
     if (t && t.type === "video" && t.src) {
-      // Video with a custom play icon overlay
+      // We append #t=0.001 so browsers load the very first frame instead of a black box
+      const srcWithFrame = t.src.includes('#') ? t.src : t.src + '#t=0.001';
       return `
-        <video class="card-img" src="${esc(t.src)}" muted loop playsinline autoplay preload="metadata"></video>
+        <video class="card-img" src="${esc(srcWithFrame)}" muted loop playsinline autoplay preload="metadata"></video>
         <span class="card-play" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </span>
@@ -810,6 +811,7 @@
     if (t && t.src) {
       return `<img class="card-img" src="${esc(t.src)}" alt="" loading="lazy">`;
     }
+    // Fallback if no thumbnail is provided at all (e.g. empty src)
     return '<span class="card-ph">Preview</span>';
   }
 
@@ -904,9 +906,15 @@
 
       let inner;
       if (m.type === "video") {
-        inner = m.poster
-          ? `<img src="${esc(m.poster)}" alt="" loading="lazy">`
-          : '<span class="thumb-badge">Video</span>';
+        // For strip thumbnails of videos, use poster if provided, otherwise a video tag to show frame 1
+        if (m.poster) {
+          inner = `<img src="${esc(m.poster)}" alt="" loading="lazy">`;
+        } else if (m.src) {
+          const srcWithFrame = m.src.includes('#') ? m.src : m.src + '#t=0.001';
+          inner = `<video src="${esc(srcWithFrame)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>`;
+        } else {
+          inner = '<span class="thumb-badge">Video</span>';
+        }
       } else if (m.src) {
         inner = `<img src="${esc(m.src)}" alt="" loading="lazy">`;
       } else {
@@ -1153,7 +1161,7 @@
         title: "Jump Animation Test",
         date: "November 2026",
         description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
-        thumbnail: {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"},
+        thumbnail: { type: "image", src: "" },
         media: [
           {type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png"},
           {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"}
