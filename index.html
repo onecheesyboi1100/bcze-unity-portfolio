@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14130f">
-<title>BlueCheese's Portfolio</title>
-<meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and projects.">
+<title>BlueCheese — 3D Animator</title>
+<meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and contributions.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,8 @@
     --ink-soft: #c7c2b4;
     --muted: #8c8678;
     --reel: #0d0c09;
+    --green: #7ba86a;
+    --red: #c95d5d;
 
     --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -136,9 +138,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #7ba86a;
+    background: var(--green);
     flex: none;
+    transition: background .3s ease;
   }
+  
+  .dot.closed { background: var(--red); }
 
   h1 {
     font-family: var(--serif);
@@ -254,7 +259,7 @@
   }
 
   /* ============================================================
-     6. CARDS (works + projects)
+     6. CARDS (works + contributions)
      ============================================================ */
 
   .cards {
@@ -311,27 +316,6 @@
     text-transform: uppercase;
     color: #57534a;
   }
-
-  .card-open {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 1px solid rgba(241, 238, 229, 0.18);
-    background: rgba(20, 19, 15, 0.55);
-    color: var(--ink);
-    font-size: 13px;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-
-  .card:hover .card-open,
-  .card:focus-visible .card-open { opacity: 1; transform: none; }
 
   .card-body {
     display: flex;
@@ -559,10 +543,12 @@
     border-color: var(--ink);
   }
 
-  .media-thumb img {
+  .media-thumb img,
+  .media-thumb video {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
   }
 
   .media-thumb .thumb-ph {
@@ -572,20 +558,13 @@
     color: #57534a;
   }
 
-  .media-thumb .thumb-badge {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #9a947f;
-  }
-
   .media-caption {
     margin: 10px 0 0;
     font-size: 12.5px;
     color: var(--muted);
   }
 
-  /* ---- Footer (description + date) ---- */
+  /* ---- Footer (description + role + date) ---- */
 
   .detail-foot {
     margin-top: clamp(28px, 4vw, 48px);
@@ -597,6 +576,12 @@
     gap: 32px;
   }
 
+  .detail-desc-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .detail-desc {
     margin: 0;
     max-width: 62ch;
@@ -604,6 +589,15 @@
     line-height: 1.7;
     color: var(--ink-soft);
   }
+
+  .detail-role {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    display: none;
+  }
+  
+  .detail-role.visible { display: block; }
 
   .detail-date {
     margin: 0;
@@ -663,7 +657,7 @@
     <nav class="nav" aria-label="Primary">
       <a href="#reel" data-optional>Reel</a>
       <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
+      <a href="#contributions">Contributions</a>
       <a href="#about" data-optional>About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -680,7 +674,7 @@
 
     <!-- Intro -->
     <section class="hero shell">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Available for freelance — 2026</p>
+      <p class="kicker"><span class="dot" id="statusDot" aria-hidden="true"></span><span id="statusText">Available for freelance — 2026</span></p>
       <h1>BlueCheese</h1>
     </section>
 
@@ -722,10 +716,10 @@
       <div class="cards" id="worksGrid"></div>
     </section>
 
-    <!-- Projects -->
-    <section class="section shell" id="projects">
+    <!-- Contributions -->
+    <section class="section shell" id="contributions">
       <div class="section-head">
-        <h2>Projects</h2>
+        <h2>Contributions</h2>
       </div>
       <div class="cards" id="projectsGrid"></div>
     </section>
@@ -767,7 +761,10 @@
       </div>
 
       <footer class="detail-foot">
-        <p class="detail-desc" id="detailDesc"></p>
+        <div class="detail-desc-wrap">
+          <p class="detail-desc" id="detailDesc"></p>
+          <p class="detail-role" id="detailRole"></p>
+        </div>
         <p class="detail-date" id="detailDate"></p>
       </footer>
     </div>
@@ -828,7 +825,6 @@
       card.innerHTML =
         '<span class="card-media">' +
           cardThumb(item) +
-          '<span class="card-open" aria-hidden="true">↗</span>' +
         "</span>" +
         '<span class="card-body">' +
           '<span class="card-title">' + esc(item.title) + "</span>" +
@@ -906,10 +902,9 @@
       btn.setAttribute("aria-label", "Show media " + (i + 1));
 
       let inner;
-      if (m.type === "video") {
-        inner = m.poster
-          ? `<img src="${esc(m.poster)}" alt="" loading="lazy">`
-          : '<span class="thumb-badge">Video</span>';
+      if (m.type === "video" && m.src) {
+        // Render a muted, non-interactive video element to act as a thumbnail
+        inner = `<video src="${esc(m.src)}" muted preload="metadata" playsinline></video>`;
       } else if (m.src) {
         inner = `<img src="${esc(m.src)}" alt="" loading="lazy">`;
       } else {
@@ -948,6 +943,15 @@
     $("#detailKicker").textContent = kindLabel;
     $("#detailTitle").textContent = item.title;
     $("#detailDesc").textContent = item.description || "";
+    
+    const roleEl = $("#detailRole");
+    if (item.role) {
+      roleEl.textContent = "Primary Role: " + item.role;
+      roleEl.classList.add("visible");
+    } else {
+      roleEl.classList.remove("visible");
+    }
+
     $("#detailDate").textContent = item.date || "";
 
     buildDetailMedia(item);
@@ -1067,17 +1071,31 @@
     });
   }
 
+  function updateStatus() {
+    const dot = $("#statusDot");
+    const text = $("#statusText");
+    
+    if (CONTENT.freelanceOpen) {
+      dot.classList.remove("closed");
+      text.textContent = "Available for freelance — 2026";
+    } else {
+      dot.classList.add("closed");
+      text.textContent = "Currently busy — Not available";
+    }
+  }
+
   /* ============================================================
      INIT
      ============================================================ */
 
   function init() {
     renderCards("works", $("#worksGrid"), "Work");
-    renderCards("projects", $("#projectsGrid"), "Project");
+    renderCards("contributions", $("#projectsGrid"), "Contribution");
 
     setupReel();
     setupNavigation();
     setupReveal();
+    updateStatus();
 
     $("#year").textContent = new Date().getFullYear();
   }
@@ -1085,13 +1103,14 @@
   /* ============================================================
      ██  EDIT BELOW — YOUR CONTENT  ██
      ------------------------------------------------------------
-     Every work and project uses the same shape:
+     Every work and contribution uses the same shape:
 
      {
        id:          "unique-slug",
        title:       "Title shown on card and detail page",
        date:        "March 2026",
        description: "Shown at the bottom of the detail page.",
+       role:        "Animator", // Only shows in detail view if present
        thumbnail:   { type: "image", src: "path/to/thumb.jpg" },
                     // or { type: "video", src: "path/to/thumb.mp4" }
                     // or { src: "" } to show the "Preview" placeholder
@@ -1101,12 +1120,16 @@
        ]
      }
 
-     When a work or project has more than one media item, a thumbnail
+     When a work or contribution has more than one media item, a thumbnail
      strip appears under the stage so the viewer can switch between
      them. Single-media items show no strip.
      ============================================================ */
 
   const CONTENT = {
+
+    /* ---- Freelance Status ---------------------------------------- */
+    
+    freelanceOpen: true, // Set to false to close freelance availability
 
     /* ---- Showreel ------------------------------------------------ */
 
@@ -1124,7 +1147,7 @@
         title: "Jump Animation Test",
         date: "November 2026",
         description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
-        thumbnail: {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"},
+        thumbnail: { type: "image", src: "" },
         media: [
           {type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png"},
           {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"}
@@ -1132,13 +1155,14 @@
       }
     ],
 
-    /* ---- Contributions ----------------------------------------------- */
+    /* ---- Contributions ------------------------------------------ */
 
-    projects: [
+    contributions: [
       {
         id: "settlers",
         title: "Settlers",
         date: "2026",
+        role: "Solo Developer",
         description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
         thumbnail: { type: "video", src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
         media: [
