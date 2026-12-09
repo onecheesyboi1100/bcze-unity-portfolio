@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14130f">
-<title>BlueCheese — 3D Animator</title>
+<title>BlueCheese's Portfolio</title>
 <meta name="description" content="BlueCheese — 3D animator working in character and creature animation. Showreel, works and contributions.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,637 +12,155 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
-  /* ============================================================
-     1. BASE
-     ============================================================ */
-
-  *, *::before, *::after { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-
-  :root {
-    --bg: #14130f;
-    --surface: #1c1b14;
-    --surface-2: #232219;
-    --line: #2d2b22;
-    --line-strong: #47432f;
-    --ink: #f1eee5;
-    --ink-soft: #c7c2b4;
-    --muted: #8c8678;
-    --reel: #0d0c09;
-    --green: #7ba86a;
-    --red: #c95d5d;
-
-    --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-
-    --shell: 1240px;
-    --pad: clamp(20px, 4.5vw, 48px);
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    background:
-      radial-gradient(1100px 560px at 50% -12%, #1b1a12 0%, transparent 62%),
-      var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  img, video, iframe { display: block; max-width: 100%; }
-  a { color: inherit; }
-  button { font: inherit; }
-
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  ::selection { background: var(--ink); color: var(--bg); }
-
-  .shell {
-    width: 100%;
-    max-width: var(--shell);
-    margin-inline: auto;
-    padding-inline: var(--pad);
-  }
-
-  section { scroll-margin-top: 84px; }
-
-  /* ============================================================
-     2. HEADER
-     ============================================================ */
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(20, 19, 15, 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
-
-  .mark {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-  }
-
-  .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
-
-  .nav a {
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    text-decoration: none;
-    padding-bottom: 3px;
-    border-bottom: 1px solid transparent;
-    transition: color .18s ease, border-color .18s ease;
-  }
-
-  .nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-  /* ============================================================
-     3. HERO
-     ============================================================ */
-
-  .hero {
-    padding-top: clamp(48px, 8vw, 96px);
-    padding-bottom: clamp(28px, 4.5vw, 48px);
-  }
-
-  .kicker {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0 0 clamp(20px, 3.5vw, 34px);
-    font-size: 12px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    flex: none;
-    transition: background .3s ease;
-  }
-  
-  .dot.closed { background: var(--red); }
-
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(3.4rem, 10vw, 8rem);
-    line-height: 0.92;
-    letter-spacing: -0.015em;
-    margin: 0;
-  }
-
-  /* ============================================================
-     4. SHOWREEL
-     ============================================================ */
-
-  .reel-section { padding-bottom: clamp(48px, 7vw, 88px); }
-
-  .reel {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--reel);
-    border: 1px solid var(--line);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .reel-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .reel-play {
-    width: clamp(64px, 8vw, 88px);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 1px solid rgba(241, 238, 229, 0.3);
-    background: rgba(241, 238, 229, 0.04);
-    color: var(--ink);
-    cursor: pointer;
-    transition: border-color .2s ease, background .2s ease, transform .2s ease;
-  }
-
-  .reel-play:hover {
-    border-color: rgba(241, 238, 229, 0.85);
-    background: rgba(241, 238, 229, 0.09);
-    transform: scale(1.04);
-  }
-
-  .reel-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 3px; }
-
-  .reel-note {
-    margin: 0;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: rgba(241, 238, 229, 0.5);
-  }
-
-  .reel-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 16px clamp(16px, 2.5vw, 26px);
-    font-size: 11.5px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: rgba(241, 238, 229, 0.5);
-    border-top: 1px solid rgba(241, 238, 229, 0.08);
-  }
-
-  .reel-media {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: cover;
-    background: #000;
-  }
-
-  /* ============================================================
-     5. SECTIONS
-     ============================================================ */
-
-  .section {
-    padding-block: clamp(52px, 8vw, 96px);
-    border-top: 1px solid var(--line);
-  }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    margin-bottom: clamp(24px, 3.5vw, 40px);
-  }
-
-  h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.9rem, 4vw, 2.9rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  /* ============================================================
-     6. CARDS (works + contributions)
-     ============================================================ */
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
-    max-width: 840px;
-  }
-
-  .card {
-    appearance: none;
-    -webkit-appearance: none;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 0;
-    text-align: left;
-    color: inherit;
-    cursor: pointer;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: border-color .25s ease, background .25s ease, transform .25s ease;
-  }
-
-  .card:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-    transform: translateY(-2px);
-  }
-
-  .card-media {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: #0f0e0a;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .card-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
-  }
-
-  .card:hover .card-img { transform: scale(1.03); }
-
-  .card-ph {
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #57534a;
-  }
-
-  .card-body {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding: 13px 15px 15px;
-    border-top: 1px solid var(--line);
-  }
-
-  .card-title {
-    font-family: var(--serif);
-    font-size: 1.08rem;
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-    min-width: 0;
-  }
-
-  .card-date {
-    flex: none;
-    font-size: 11.5px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  /* ============================================================
-     7. ABOUT
-     ============================================================ */
-
-  .about-body { margin-top: clamp(24px, 3vw, 40px); }
-
-  .about-body p {
-    margin: 0 0 1em;
-    max-width: 62ch;
-    font-size: clamp(15px, 1.6vw, 17px);
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .about-body p:last-child { margin-bottom: 0; }
-
-  /* ============================================================
-     8. CONTACT
-     ============================================================ */
-
-  .contact-body { margin-top: clamp(20px, 3vw, 32px); }
-
-  .contact-body > p {
-    margin: 0;
-    max-width: 52ch;
-    font-size: clamp(15px, 1.6vw, 17px);
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .contact-mail {
-    display: inline-block;
-    margin: clamp(24px, 3.5vw, 40px) 0 clamp(28px, 4vw, 44px);
-    padding-bottom: 6px;
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 4.2vw, 2.7rem);
-    line-height: 1.1;
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    transition: border-color .2s ease;
-    word-break: break-word;
-  }
-
-  .contact-mail:hover { border-bottom-color: var(--ink); }
-
-  .contact-links {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: clamp(18px, 3vw, 36px);
-    margin: 0;
-    padding: 0;
-  }
-
-  .contact-links a {
-    font-size: 12.5px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink-soft);
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: color .18s ease, border-color .18s ease;
-  }
-
-  .contact-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-  /* ============================================================
-     9. FOOTER
-     ============================================================ */
-
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding-block: 24px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-  }
-
-  .footer-inner a { text-decoration: none; }
-  .footer-inner a:hover { color: var(--ink); }
-
-  /* ============================================================
-     10. DETAIL VIEW
-     ============================================================ */
-
-  .detail-shell {
-    padding-top: clamp(28px, 4vw, 44px);
-    padding-bottom: clamp(64px, 9vw, 112px);
-  }
-
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: clamp(24px, 4vw, 40px);
-    padding: 6px 0;
-    background: none;
-    border: 0;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: color .18s ease;
-  }
-
-  .back-btn:hover { color: var(--ink); }
-
-  .detail-kicker {
-    margin: 0 0 12px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .detail-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.012em;
-    margin: 0 0 clamp(24px, 4vw, 48px);
-  }
-
-  /* ---- Media viewer ---- */
-
-  .detail-media {
-    display: grid;
-    gap: clamp(12px, 2vw, 20px);
-  }
-
-  .detail-stage {
-    margin: 0;
-    background: #0f0e0a;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-  }
-
-  .detail-stage img,
-  .detail-stage video {
-    width: 100%;
-    max-height: 82vh;
-    object-fit: contain;
-    background: #0f0e0a;
-  }
-
-  .detail-ph {
-    padding: 100px 20px;
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #57534a;
-  }
-
-  /* Thumbnail selection strip */
-
-  .media-strip {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-  }
-
-  .media-strip::-webkit-scrollbar { height: 6px; }
-  .media-strip::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
-
-  .media-thumb {
-    appearance: none;
-    -webkit-appearance: none;
-    flex: none;
-    width: 104px;
-    aspect-ratio: 16 / 9;
-    padding: 0;
-    background: #0f0e0a;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    overflow: hidden;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    opacity: 0.55;
-    transition: opacity .2s ease, border-color .2s ease;
-  }
-
-  .media-thumb:hover { opacity: 0.85; }
-
-  .media-thumb.is-active {
-    opacity: 1;
-    border-color: var(--ink);
-  }
-
-  .media-thumb img,
-  .media-thumb video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-
-  .media-thumb .thumb-ph {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #57534a;
-  }
-
-  .media-caption {
-    margin: 10px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  /* ---- Footer (description + role + date) ---- */
-
-  .detail-foot {
-    margin-top: clamp(28px, 4vw, 48px);
-    padding-top: clamp(20px, 3vw, 28px);
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px;
-  }
-
-  .detail-desc-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .detail-desc {
-    margin: 0;
-    max-width: 62ch;
-    font-size: clamp(15px, 1.5vw, 16px);
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .detail-role {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-    display: none;
-  }
-  
-  .detail-role.visible { display: block; }
-
-  .detail-date {
-    margin: 0;
-    flex: none;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  /* ============================================================
-     11. MOTION
-     ============================================================ */
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-
-  .reveal.is-in { opacity: 1; transform: none; }
-
-  /* ============================================================
-     12. RESPONSIVE
-     ============================================================ */
-
-  @media (max-width: 780px) {
-    .header-inner { height: 58px; }
-    .section-head { flex-direction: column; gap: 8px; }
-    .reel-bar { padding: 12px 14px; font-size: 10.5px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .detail-foot { flex-direction: column; gap: 12px; }
-    .media-thumb { width: 88px; }
-  }
-
-  @media (max-width: 640px) {
-    .nav a[data-optional] { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+/* ============================================================
+   1. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#14130f;--surface:#1c1b14;--surface-2:#232219;--line:#2d2b22;--line-strong:#47432f;
+  --ink:#f1eee5;--ink-soft:#c7c2b4;--muted:#8c8678;--reel:#0d0c09;
+  --sans:"Instrument Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --shell:1240px;--pad:clamp(20px,4.5vw,48px);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -12%,#1b1a12 0%,transparent 62%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video,iframe{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--bg)}
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--pad)}
+section{scroll-margin-top:84px}
+
+/* ============================================================
+   2. HEADER
+   ============================================================ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(20,19,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font-size:15px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ============================================================
+   3. HERO
+   ============================================================ */
+.hero{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(28px,4.5vw,48px)}
+.kicker{display:flex;align-items:center;gap:9px;margin:0 0 clamp(20px,3.5vw,34px);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;flex:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,10vw,8rem);line-height:.92;letter-spacing:-.015em;margin:0}
+
+/* ============================================================
+   4. SHOWREEL
+   ============================================================ */
+.reel-section{padding-bottom:clamp(48px,7vw,88px)}
+.reel{position:relative;aspect-ratio:16/9;background:var(--reel);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.reel-center{display:flex;flex-direction:column;align-items:center;gap:14px}
+.reel-play{width:clamp(64px,8vw,88px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(241,238,229,.3);background:rgba(241,238,229,.04);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.reel-play:hover{border-color:rgba(241,238,229,.85);background:rgba(241,238,229,.09);transform:scale(1.04)}
+.reel-play svg{width:24px;height:24px;fill:currentColor;margin-left:3px}
+.reel-note{margin:0;font-size:12px;letter-spacing:.04em;color:rgba(241,238,229,.5)}
+.reel-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:16px clamp(16px,2.5vw,26px);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(241,238,229,.5);border-top:1px solid rgba(241,238,229,.08)}
+.reel-media{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+
+/* ============================================================
+   5. SECTIONS
+   ============================================================ */
+.section{padding-block:clamp(52px,8vw,96px);border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:clamp(24px,3.5vw,40px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1;letter-spacing:-.01em;margin:0}
+
+/* ============================================================
+   6. CARDS
+   ============================================================ */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:840px}
+.card{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .25s,background .25s,transform .25s}
+.card:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-2px)}
+.card-media{position:relative;aspect-ratio:16/9;background:#0f0e0a;display:grid;place-items:center;overflow:hidden}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-img{transform:scale(1.03)}
+.card-ph{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#57534a}
+.card-body{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 15px 15px;border-top:1px solid var(--line)}
+.card-title{font-family:var(--serif);font-size:1.08rem;line-height:1.2;letter-spacing:-.005em;min-width:0}
+.card-date{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* ============================================================
+   7. ABOUT
+   ============================================================ */
+.about-body{margin-top:clamp(24px,3vw,40px)}
+.about-body p{margin:0 0 1em;max-width:62ch;font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:var(--ink-soft)}
+.about-body p:last-child{margin-bottom:0}
+
+/* ============================================================
+   8. CONTACT
+   ============================================================ */
+.contact-body{margin-top:clamp(20px,3vw,32px)}
+.contact-body>p{margin:0;max-width:52ch;font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:var(--ink-soft)}
+.contact-mail{display:inline-block;margin:clamp(24px,3.5vw,40px) 0 clamp(28px,4vw,44px);padding-bottom:6px;font-family:var(--serif);font-size:clamp(1.6rem,4.2vw,2.7rem);line-height:1.1;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s;word-break:break-word}
+.contact-mail:hover{border-bottom-color:var(--ink)}
+.contact-links{list-style:none;display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,36px);margin:0;padding:0}
+.contact-links a{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.contact-links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:24px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.05em;color:var(--muted)}
+.footer-inner a{text-decoration:none}
+.footer-inner a:hover{color:var(--ink)}
+
+/* ============================================================
+   10. DETAIL VIEW
+   ============================================================ */
+.detail-shell{padding-top:clamp(28px,4vw,44px);padding-bottom:clamp(64px,9vw,112px)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;margin-bottom:clamp(24px,4vw,40px);padding:6px 0;background:none;border:0;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:color .18s}
+.back-btn:hover{color:var(--ink)}
+.detail-kicker{margin:0 0 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.detail-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.02;letter-spacing:-.012em;margin:0 0 clamp(24px,4vw,48px)}
+
+.detail-media{display:grid;gap:clamp(12px,2vw,20px)}
+.detail-stage{margin:0;background:#0f0e0a;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.detail-stage img,.detail-stage video{width:100%;max-height:82vh;object-fit:contain;background:#0f0e0a}
+.detail-ph{padding:100px 20px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#57534a}
+
+.media-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.media-strip::-webkit-scrollbar{height:6px}
+.media-strip::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+.media-thumb{appearance:none;-webkit-appearance:none;flex:none;width:104px;aspect-ratio:16/9;padding:0;background:#0f0e0a;border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .2s,border-color .2s}
+.media-thumb:hover{opacity:.85}
+.media-thumb.is-active{opacity:1;border-color:var(--ink)}
+.media-thumb img,.thumb-video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.media-thumb .thumb-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9a947f}
+.media-caption{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+.detail-role{margin:0 0 16px;font-size:13px;color:var(--ink-soft);font-weight:500}
+
+.detail-foot{margin-top:clamp(28px,4vw,48px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.detail-desc{margin:0;max-width:62ch;font-size:clamp(15px,1.5vw,16px);line-height:1.7;color:var(--ink-soft)}
+.detail-date{margin:0;flex:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* ============================================================
+   11. MOTION & RESPONSIVE
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.reveal.is-in{opacity:1;transform:none}
+
+@media(max-width:780px){
+  .header-inner{height:58px}
+  .section-head{flex-direction:column;gap:8px}
+  .reel-bar{padding:12px 14px;font-size:10.5px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:8px}
+  .detail-foot{flex-direction:column;gap:12px}
+  .media-thumb{width:88px}
+}
+@media(max-width:640px){.nav a[data-optional]{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -650,7 +168,6 @@
 <!-- ============================================================
      HEADER
      ============================================================ -->
-
 <header class="site-header">
   <div class="shell header-inner">
     <a class="mark" href="#top">BlueCheese</a>
@@ -665,16 +182,17 @@
 </header>
 
 <main id="top">
-
   <!-- ============================================================
        HOME VIEW
        ============================================================ -->
-
   <div id="homeView">
-
+    
     <!-- Intro -->
     <section class="hero shell">
-      <p class="kicker"><span class="dot" id="statusDot" aria-hidden="true"></span><span id="statusText">Available for freelance — 2026</span></p>
+      <p class="kicker" id="statusKicker">
+        <span class="dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">Available for freelance — 2026</span>
+      </p>
       <h1>BlueCheese</h1>
     </section>
 
@@ -698,30 +216,21 @@
     <section class="section shell" id="about">
       <h2>About</h2>
       <div class="about-body">
-        <p>
-          I'm a 3D animator and designer, looking to make my name known and improve my skills.
-          I'm based in the United States, and I'd love to work with you.
-        </p>
-        <p>
-          I mainly work in Blender, and Unity.
-        </p>
+        <p>I'm a 3D animator and designer, looking to make my name known and improve my skills. I'm based in the United States, and I'd love to work with you.</p>
+        <p>I mainly work in Blender and Unity.</p>
       </div>
     </section>
 
     <!-- Works -->
     <section class="section shell" id="work">
-      <div class="section-head">
-        <h2>Works</h2>
-      </div>
+      <div class="section-head"><h2>Works</h2></div>
       <div class="cards" id="worksGrid"></div>
     </section>
 
     <!-- Contributions -->
     <section class="section shell" id="contributions">
-      <div class="section-head">
-        <h2>Contributions</h2>
-      </div>
-      <div class="cards" id="projectsGrid"></div>
+      <div class="section-head"><h2>Contributions</h2></div>
+      <div class="cards" id="contributionsGrid"></div>
     </section>
 
     <!-- Contact -->
@@ -736,40 +245,32 @@
         </ul>
       </div>
     </section>
-
   </div>
 
   <!-- ============================================================
        DETAIL VIEW
        ============================================================ -->
-
   <div id="detailView" hidden>
     <div class="shell detail-shell">
       <button class="back-btn" id="backBtn" type="button">
         <span aria-hidden="true">←</span> Back
       </button>
-
       <header>
         <p class="detail-kicker" id="detailKicker">Work</p>
         <h1 class="detail-title" id="detailTitle"></h1>
       </header>
-
       <div class="detail-media">
         <figure class="detail-stage" id="detailStage"></figure>
         <div class="media-strip" id="mediaStrip"></div>
         <p class="media-caption" id="mediaCaption"></p>
       </div>
-
+      <p class="detail-role" id="detailRole" hidden></p>
       <footer class="detail-foot">
-        <div class="detail-desc-wrap">
-          <p class="detail-desc" id="detailDesc"></p>
-          <p class="detail-role" id="detailRole"></p>
-        </div>
+        <p class="detail-desc" id="detailDesc"></p>
         <p class="detail-date" id="detailDate"></p>
       </footer>
     </div>
   </div>
-
 </main>
 
 <footer class="site-footer">
@@ -787,20 +288,14 @@
   /* ============================================================
      HELPERS
      ============================================================ */
-
   const $ = (sel, root = document) => root.querySelector(sel);
-
-  function esc(value) {
-    if (value == null) return "";
-    return String(value).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
+  const esc = (value) => value == null ? "" : String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
   /* ============================================================
      CARD RENDERING
      ============================================================ */
-
   function cardThumb(item) {
     const t = item.thumbnail;
     if (t && t.type === "video" && t.src) {
@@ -815,22 +310,21 @@
   function renderCards(key, gridEl, kindLabel) {
     const items = CONTENT[key] || [];
     gridEl.innerHTML = "";
-
+    
     items.forEach((item) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "card";
       card.setAttribute("aria-label", "Open " + item.title);
-
-      card.innerHTML =
-        '<span class="card-media">' +
-          cardThumb(item) +
-        "</span>" +
-        '<span class="card-body">' +
-          '<span class="card-title">' + esc(item.title) + "</span>" +
-          '<span class="card-date">' + esc(item.date || "") + "</span>" +
-        "</span>";
-
+      card.innerHTML = `
+        <span class="card-media">
+          ${cardThumb(item)}
+        </span>
+        <span class="card-body">
+          <span class="card-title">${esc(item.title)}</span>
+          <span class="card-date">${esc(item.date || "")}</span>
+        </span>
+      `;
       card.addEventListener("click", () => openDetail(item, kindLabel));
       gridEl.appendChild(card);
     });
@@ -839,7 +333,6 @@
   /* ============================================================
      DETAIL VIEW + MEDIA SELECTION
      ============================================================ */
-
   let savedScroll = 0;
   let lastFocused = null;
   let currentMedia = [];
@@ -849,7 +342,6 @@
     const stage = $("#detailStage");
     const caption = $("#mediaCaption");
     const item = currentMedia[currentIndex];
-
     stage.innerHTML = "";
 
     if (!item || !item.src) {
@@ -872,7 +364,6 @@
       img.loading = "lazy";
       stage.appendChild(img);
     }
-
     caption.textContent = item.caption || "";
   }
 
@@ -894,7 +385,6 @@
     }
 
     strip.hidden = false;
-
     currentMedia.forEach((m, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -903,12 +393,12 @@
 
       let inner;
       if (m.type === "video" && m.src) {
-        // Render a muted, non-interactive video element to act as a thumbnail
-        inner = `<video src="${esc(m.src)}" muted preload="metadata" playsinline></video>`;
+        // Render a video frame as the thumbnail by appending #t=0.1
+        inner = `<video class="thumb-video" src="${esc(m.src)}#t=0.1" muted playsinline preload="metadata"></video>`;
       } else if (m.src) {
         inner = `<img src="${esc(m.src)}" alt="" loading="lazy">`;
       } else {
-        inner = '<span class="thumb-ph">Empty</span>';
+        inner = '<span class="thumb-badge">Empty</span>';
       }
 
       btn.innerHTML = inner;
@@ -917,21 +407,15 @@
         renderStage();
         markActiveThumb();
       });
-
       strip.appendChild(btn);
     });
-
     markActiveThumb();
   }
 
   function buildDetailMedia(item) {
     currentMedia = Array.isArray(item.media) ? item.media : [];
     currentIndex = 0;
-
-    if (!currentMedia.length) {
-      currentMedia = [{ type: "placeholder", src: "" }];
-    }
-
+    if (!currentMedia.length) currentMedia = [{ type: "placeholder", src: "" }];
     renderStage();
     renderStrip();
   }
@@ -943,25 +427,23 @@
     $("#detailKicker").textContent = kindLabel;
     $("#detailTitle").textContent = item.title;
     $("#detailDesc").textContent = item.description || "";
-    
+    $("#detailDate").textContent = item.date || "";
+
+    // Handle Primary Role
     const roleEl = $("#detailRole");
     if (item.role) {
       roleEl.textContent = "Primary Role: " + item.role;
-      roleEl.classList.add("visible");
+      roleEl.hidden = false;
     } else {
-      roleEl.classList.remove("visible");
+      roleEl.hidden = true;
     }
-
-    $("#detailDate").textContent = item.date || "";
 
     buildDetailMedia(item);
 
     $("#homeView").hidden = true;
     $("#detailView").hidden = false;
-
     window.scrollTo(0, 0);
     document.title = item.title + " — BlueCheese";
-
     $("#backBtn").focus({ preventScroll: true });
   }
 
@@ -989,21 +471,14 @@
   /* ============================================================
      SHOWREEL
      ============================================================ */
-
   function setupReel() {
     const reel = $("#reelPlayer");
     const playBtn = reel.querySelector(".reel-play");
     const note = reel.querySelector(".reel-note");
-
-    reel.dataset.video = CONTENT.showreel.src || "";
-    $("#reelLabel").textContent = "Showreel — " + (CONTENT.showreel.year || "");
-    $("#reelTime").textContent = CONTENT.showreel.runtime || "";
-
     let noteTimer;
 
     playBtn.addEventListener("click", () => {
-      const src = reel.dataset.video;
-
+      const src = CONTENT.showreel.src;
       if (!src) {
         note.hidden = false;
         clearTimeout(noteTimer);
@@ -1032,16 +507,13 @@
   }
 
   /* ============================================================
-     GLOBAL BEHAVIOUR
+     GLOBAL BEHAVIOUR & INIT
      ============================================================ */
-
   function setupNavigation() {
     $("#backBtn").addEventListener("click", () => closeDetail(true));
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeDetail(true);
     });
-
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener("click", () => {
         if (!$("#detailView").hidden) closeDetail(false);
@@ -1054,8 +526,6 @@
     if (!("IntersectionObserver" in window) || prefersReduced) return;
 
     const targets = document.querySelectorAll(".card");
-    if (!targets.length) return;
-
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1071,76 +541,54 @@
     });
   }
 
-  function updateStatus() {
+  function init() {
+    // 1. Setup Freelance Status
+    const kicker = $("#statusKicker");
     const dot = $("#statusDot");
     const text = $("#statusText");
     
-    if (CONTENT.freelanceOpen) {
-      dot.classList.remove("closed");
-      text.textContent = "Available for freelance — 2026";
+    if (CONTENT.freelance.active) {
+      dot.style.background = "#7ba86a"; // Green
+      text.textContent = CONTENT.freelance.textAvailable;
     } else {
-      dot.classList.add("closed");
-      text.textContent = "Currently busy — Not available";
+      dot.style.background = "#d94b3e"; // Red
+      text.textContent = CONTENT.freelance.textUnavailable;
     }
-  }
 
-  /* ============================================================
-     INIT
-     ============================================================ */
-
-  function init() {
+    // 2. Render Content
     renderCards("works", $("#worksGrid"), "Work");
-    renderCards("contributions", $("#projectsGrid"), "Contribution");
+    renderCards("contributions", $("#contributionsGrid"), "Contribution");
 
+    // 3. Setup Interactions
+    $("#reelLabel").textContent = "Showreel — " + (CONTENT.showreel.year || "");
+    $("#reelTime").textContent = CONTENT.showreel.runtime || "";
+    
     setupReel();
     setupNavigation();
     setupReveal();
-    updateStatus();
-
     $("#year").textContent = new Date().getFullYear();
   }
 
   /* ============================================================
      ██  EDIT BELOW — YOUR CONTENT  ██
-     ------------------------------------------------------------
-     Every work and contribution uses the same shape:
-
-     {
-       id:          "unique-slug",
-       title:       "Title shown on card and detail page",
-       date:        "March 2026",
-       description: "Shown at the bottom of the detail page.",
-       role:        "Animator", // Only shows in detail view if present
-       thumbnail:   { type: "image", src: "path/to/thumb.jpg" },
-                    // or { type: "video", src: "path/to/thumb.mp4" }
-                    // or { src: "" } to show the "Preview" placeholder
-       media: [
-         { type: "image", src: "path/to/still.jpg", alt: "Optional alt text" },
-         { type: "video", src: "path/to/clip.mp4", caption: "Optional caption" }
-       ]
-     }
-
-     When a work or contribution has more than one media item, a thumbnail
-     strip appears under the stage so the viewer can switch between
-     them. Single-media items show no strip.
      ============================================================ */
-
   const CONTENT = {
-
-    /* ---- Freelance Status ---------------------------------------- */
     
-    freelanceOpen: true, // Set to false to close freelance availability
+    /* ---- Freelance Status (true = green/available, false = red/unavailable) ---- */
+    freelance: {
+      active: true,
+      textAvailable: "Available for freelance — 2026",
+      textUnavailable: "Currently unavailable"
+    },
 
-    /* ---- Showreel ------------------------------------------------ */
-
+    /* ---- Showreel ---- */
     showreel: {
       src: "",
       year: "2026",
       runtime: "01:24"
     },
 
-    /* ---- Works -------------------------------------------------- */
-
+    /* ---- Works ---- */
     works: [
       {
         id: "short-jump",
@@ -1149,33 +597,28 @@
         description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
         thumbnail: { type: "image", src: "" },
         media: [
-          {type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png"},
-          {type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4"}
+          { type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png" },
+          { type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" }
         ]
       }
     ],
 
-    /* ---- Contributions ------------------------------------------ */
-
+    /* ---- Contributions ---- */
     contributions: [
       {
         id: "settlers",
         title: "Settlers",
         date: "2026",
-        role: "Solo Developer",
+        role: "Solo Developer", // Displays below the media
         description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
         thumbnail: { type: "video", src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
         media: [
-          {type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4"},
-          {type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeInventory.mp4"},
-          {type: "image", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeScene1.png"}
+          { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
+          { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeInventory.mp4" },
+          { type: "image", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeScene1.png" }
         ]
       }
     ]
-
-    /* -------------------------------------------------------------
-       End of content. Everything below is behaviour only.
-       ------------------------------------------------------------- */
   };
 
   /* ---- START ---- */
