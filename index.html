@@ -135,7 +135,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
 .media-thumb .thumb-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9a947f}
 .media-caption{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 
-.detail-role{margin:0 0 16px;font-size:13px;color:var(--ink-soft);font-weight:500}
+.detail-role{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.detail-role strong{color:var(--ink);font-weight:600}
 
 .detail-foot{margin-top:clamp(28px,4vw,48px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
 .detail-desc{margin:0;max-width:62ch;font-size:clamp(15px,1.5vw,16px);line-height:1.7;color:var(--ink-soft)}
@@ -298,10 +299,10 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
      ============================================================ */
   function cardThumb(item) {
     const t = item.thumbnail;
-    if (t && t.type === "video" && t.src) {
-      return `<video class="card-img" src="${esc(t.src)}" muted loop playsinline autoplay preload="metadata"></video>`;
-    }
     if (t && t.src) {
+      if (t.type === "video") {
+        return `<video class="card-img" src="${esc(t.src)}#t=0.1" muted loop playsinline autoplay preload="metadata"></video>`;
+      }
       return `<img class="card-img" src="${esc(t.src)}" alt="" loading="lazy">`;
     }
     return '<span class="card-ph">Preview</span>';
@@ -393,7 +394,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
 
       let inner;
       if (m.type === "video" && m.src) {
-        // Render a video frame as the thumbnail by appending #t=0.1
         inner = `<video class="thumb-video" src="${esc(m.src)}#t=0.1" muted playsinline preload="metadata"></video>`;
       } else if (m.src) {
         inner = `<img src="${esc(m.src)}" alt="" loading="lazy">`;
@@ -429,10 +429,10 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     $("#detailDesc").textContent = item.description || "";
     $("#detailDate").textContent = item.date || "";
 
-    // Handle Primary Role
+    // Handle Primary Role with bolded role text
     const roleEl = $("#detailRole");
     if (item.role) {
-      roleEl.textContent = "Primary Role: " + item.role;
+      roleEl.innerHTML = `Primary Role: <strong>${esc(item.role)}</strong>`;
       roleEl.hidden = false;
     } else {
       roleEl.hidden = true;
@@ -609,7 +609,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
         id: "settlers",
         title: "Settlers",
         date: "2026",
-        role: "Solo Developer", // Displays below the media
+        role: "Solo Developer", // Will be bolded automatically in the detail view
         description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
         thumbnail: { type: "video", src: "Media/Projects/Settlers/settlers_prototypePouches.mp4" },
         media: [
