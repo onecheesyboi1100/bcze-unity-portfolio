@@ -167,8 +167,23 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
 <body>
 
 <!-- ============================================================
-     HEADER
+     HIDDEN SEO/AI TEXT FALLBACK
+     (This ensures clients and AI scrapers can read your work 
+      even if they don't run JavaScript)
      ============================================================ -->
+<div style="display: none;" aria-hidden="true">
+  <h2>Works</h2>
+  <ul>
+    <li>High Noon (December 2026): A small, ~2 second animation with a character shooting a pistol. Pistol model made by DennisH2010 on BlendSwap.</li>
+    <li>Jump Animation Test (November 2026): A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.</li>
+    <li>Bat Swing (November 2026): A small, ~2 second animation with a character swinging a bat over their head. This is also my first public non-Roblox rig animation.</li>
+  </ul>
+  <h2>Contributions</h2>
+  <ul>
+    <li>Settlers (2026) - Role: Solo Developer. A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.</li>
+  </ul>
+</div>
+
 <header class="site-header">
   <div class="shell header-inner">
     <a class="mark" href="#top">BlueCheese</a>
@@ -183,12 +198,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
 </header>
 
 <main id="top">
-  <!-- ============================================================
-       HOME VIEW
-       ============================================================ -->
   <div id="homeView">
     
-    <!-- Intro -->
     <section class="hero shell">
       <p class="kicker" id="statusKicker">
         <span class="dot" id="statusDot" aria-hidden="true"></span>
@@ -197,7 +208,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
       <h1>BlueCheese</h1>
     </section>
 
-    <!-- Showreel -->
     <section class="reel-section shell" id="reel">
       <div class="reel" id="reelPlayer" data-video="">
         <div class="reel-center">
@@ -213,7 +223,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
       </div>
     </section>
 
-    <!-- About -->
     <section class="section shell" id="about">
       <h2>About</h2>
       <div class="about-body">
@@ -222,19 +231,16 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
       </div>
     </section>
 
-    <!-- Works -->
     <section class="section shell" id="work">
       <div class="section-head"><h2>Works</h2></div>
       <div class="cards" id="worksGrid"></div>
     </section>
 
-    <!-- Contributions -->
     <section class="section shell" id="contributions">
       <div class="section-head"><h2>Contributions</h2></div>
       <div class="cards" id="contributionsGrid"></div>
     </section>
 
-    <!-- Contact -->
     <section class="section shell" id="contact">
       <h2>Contact</h2>
       <div class="contact-body">
@@ -248,9 +254,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     </section>
   </div>
 
-  <!-- ============================================================
-       DETAIL VIEW
-       ============================================================ -->
   <div id="detailView" hidden>
     <div class="shell detail-shell">
       <button class="back-btn" id="backBtn" type="button">
@@ -282,6 +285,76 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
   </div>
 </footer>
 
+<!-- ============================================================
+     ██  YOUR CONTENT (NOW VISIBLE TO AI & SEARCH ENGINES)  ██
+     ------------------------------------------------------------
+     Notice this is now a <script type="application/json"> tag. 
+     This sits directly in the HTML so bots can read it.
+     Just make sure to use double quotes "" for everything!
+     ============================================================ -->
+<script type="application/json" id="portfolio-data">
+{
+  "freelance": {
+    "active": true,
+    "textAvailable": "Available for freelance — 2026",
+    "textUnavailable": "Currently unavailable"
+  },
+  "showreel": {
+    "src": "",
+    "year": "2026",
+    "runtime": "01:24"
+  },
+  "works": [
+    {
+      "id": "high-noon",
+      "title": "High Noon",
+      "date": "December 2026",
+      "description": "A small, ~2 second animation with a character shooting a pistol. Pistol model made by DennisH2010 on BlendSwap.",
+      "thumbnail": { "type": "image", "src": "AnimationMedia/Portfolio/HighNoon/Thumbnail.png" },
+      "media": [
+        { "type": "image", "src": "AnimationMedia/Portfolio/HighNoon/Thumbnail.png" }
+      ]
+    },
+    {
+      "id": "short-jump",
+      "title": "Jump Animation Test",
+      "date": "November 2026",
+      "description": "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
+      "thumbnail": { "type": "video", "src": "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" },
+      "media": [
+        { "type": "image", "src": "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png" },
+        { "type": "video", "src": "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" }
+      ]
+    },
+    {
+      "id": "bat-swing",
+      "title": "Bat Swing",
+      "date": "November 2026",
+      "description": "A small, ~2 second animation with a character swinging a bat over their head. This is also my first public non-Roblox rig animation.",
+      "thumbnail": { "type": "video", "src": "AnimationMedia/Portfolio/BatSwing/BatSwing.mp4" },
+      "media": [
+        { "type": "video", "src": "AnimationMedia/Portfolio/BatSwing/BatSwing.mp4" }
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "id": "settlers",
+      "title": "Settlers",
+      "date": "2026",
+      "role": "Solo Developer",
+      "description": "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
+      "thumbnail": { "type": "video", "src": "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
+      "media": [
+        { "type": "video", "src": "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
+        { "type": "video", "src": "AnimationMedia/Contributions/Settlers/settlers_prototypeInventory.mp4" },
+        { "type": "image", "src": "AnimationMedia/Contributions/Settlers/settlers_prototypeScene1.png" }
+      ]
+    }
+  ]
+}
+</script>
+
 <script>
 (function () {
   "use strict";
@@ -293,6 +366,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
   const esc = (value) => value == null ? "" : String(value).replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
+
+  // Load the JSON data from the HTML
+  const CONTENT = JSON.parse(document.getElementById('portfolio-data').textContent);
 
   /* ============================================================
      CARD RENDERING
@@ -358,7 +434,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
       video.playsInline = true;
       video.preload = "auto";
       video.autoplay = true;
-      video.muted = true; // Required by browsers for autoplay
+      video.muted = true; 
       stage.appendChild(video);
     } else {
       const img = document.createElement("img");
@@ -431,7 +507,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     $("#detailDesc").textContent = item.description || "";
     $("#detailDate").textContent = item.date || "";
 
-    // Handle Primary Role with bolded role text
     const roleEl = $("#detailRole");
     if (item.role) {
       roleEl.innerHTML = `Primary Role: <strong>${esc(item.role)}</strong>`;
@@ -470,9 +545,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     }
   }
 
-  /* ============================================================
-     SHOWREEL
-     ============================================================ */
   function setupReel() {
     const reel = $("#reelPlayer");
     const playBtn = reel.querySelector(".reel-play");
@@ -508,9 +580,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     });
   }
 
-  /* ============================================================
-     GLOBAL BEHAVIOUR & INIT
-     ============================================================ */
   function setupNavigation() {
     $("#backBtn").addEventListener("click", () => closeDetail(true));
     document.addEventListener("keydown", (e) => {
@@ -544,24 +613,21 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
   }
 
   function init() {
-    // 1. Setup Freelance Status
     const kicker = $("#statusKicker");
     const dot = $("#statusDot");
     const text = $("#statusText");
     
     if (CONTENT.freelance.active) {
-      dot.style.background = "#7ba86a"; // Green
+      dot.style.background = "#7ba86a"; 
       text.textContent = CONTENT.freelance.textAvailable;
     } else {
-      dot.style.background = "#d94b3e"; // Red
+      dot.style.background = "#d94b3e"; 
       text.textContent = CONTENT.freelance.textUnavailable;
     }
 
-    // 2. Render Content
     renderCards("works", $("#worksGrid"), "Work");
     renderCards("contributions", $("#contributionsGrid"), "Contribution");
 
-    // 3. Setup Interactions
     $("#reelLabel").textContent = "Showreel — " + (CONTENT.showreel.year || "");
     $("#reelTime").textContent = CONTENT.showreel.runtime || "";
     
@@ -571,81 +637,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);l
     $("#year").textContent = new Date().getFullYear();
   }
 
-  /* ============================================================
-     ██  EDIT BELOW — YOUR CONTENT  ██
-     ============================================================ */
-  const CONTENT = {
-    
-    /* ---- Freelance Status (true = green/available, false = red/unavailable) ---- */
-    freelance: {
-      active: true,
-      textAvailable: "Available for freelance — 2026",
-      textUnavailable: "Currently unavailable"
-    },
-
-    /* ---- Showreel ---- */
-    showreel: {
-      src: "",
-      year: "2026",
-      runtime: "01:24"
-    },
-
-    /* ---- Works ---- */
-    works: [
-      {
-        id: "high-noon",
-        title: "High Noon",
-        date: "December 2026",
-        description: "A small, ~2 second animation with a character shooting a pistol. Pistol model made by DennisH2010 on BlendSwap.",
-        thumbnail: { type: "image", src: "AnimationMedia/Portfolio/HighNoon/Thumbnail.png" },
-        media: [
-          { type: "image", src: "AnimationMedia/Portfolio/HighNoon/Thumbnail.png" },
-        ]
-      },
-
-      {
-        id: "short-jump",
-        title: "Jump Animation Test",
-        date: "November 2026",
-        description: "A small, ~2 second animation with a character jumping down from a ledge. Used to test the Graph Editor, and try various Principles of Animation.",
-        thumbnail: { type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" },
-        media: [
-          { type: "image", src: "AnimationMedia/Portfolio/JumpAnimTest/Thumbnail.png" },
-          { type: "video", src: "AnimationMedia/Portfolio/JumpAnimTest/Jump.mp4" }
-        ]
-      },
-       
-      {
-        id: "bat-swing",
-        title: "Bat Swing",
-        date: "November 2026",
-        description: "A small, ~2 second animation with a character swinging a bat over their head. This is also my first public non-Roblox rig animation.",
-        thumbnail: { type: "video", src: "AnimationMedia/Portfolio/BatSwing/BatSwing.mp4" },
-        media: [
-         { type: "video", src: "AnimationMedia/Portfolio/BatSwing/BatSwing.mp4" },
-        ]
-      }
-    ],
-
-    /* ---- Contributions ---- */
-    contributions: [
-      {
-        id: "settlers",
-        title: "Settlers",
-        date: "2026",
-        role: "Solo Developer", // Will be bolded automatically in the detail view
-        description: "A personal project, spanning most of 2026. Meant to learn C# and the fundamentals of Unity.",
-        thumbnail: { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
-        media: [
-          { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypePouches.mp4" },
-          { type: "video", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeInventory.mp4" },
-          { type: "image", src: "AnimationMedia/Contributions/Settlers/settlers_prototypeScene1.png" }
-        ]
-      }
-    ]
-  };
-
-  /* ---- START ---- */
   init();
 
 })();
